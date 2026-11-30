@@ -60,6 +60,9 @@
 - Silence ‘callGeneric’ warning when reading NEXRAD pvolfile
   ([\#800](https://github.com/adokter/bioRad/issues/800)).
 
+- Print references when they are included in the `vpts` or `pvol`
+  object. To retrieve use `get_bibliography`.
+
 ## bioRad 0.12.0
 
 CRAN release: 2026-06-13

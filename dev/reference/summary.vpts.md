@@ -10,7 +10,7 @@ R base functions for inspecting a time series of vertical profiles
 summary(object, ...)
 
 # S3 method for class 'vpts'
-print(x, digits = max(3L, getOption("digits") - 3L), ...)
+print(x, digits = max(3L, getOption("digits") - 3L), references = TRUE, ...)
 
 is.vpts(x)
 
@@ -36,6 +36,13 @@ dim(x)
 
   minimal number of *significant* digits, see
   [`print.default`](https://rdrr.io/r/base/print.default.html).
+
+- references:
+
+  Logical indicating whether to print the references for the vpts
+  object. If `TRUE` and the object contains references in
+  `x$attributes$references`, these will be printed in author-year
+  format. Default is `TRUE`.
 
 ## Value
 
@@ -125,4 +132,13 @@ example_vpts # Same as summary(example_vpts) or print(example_vpts)
 # Get dimensions
 dim(example_vpts)
 #> [1] 1934   25   15
+
+# To suppress references printing
+print(example_vpts, references = FALSE)
+#>                    Irregular time series of vertical profiles (class vpts)
+#> 
+#>            radar:  KBGM 
+#>       # profiles:  1934 
+#> time range (UTC):  2016-09-01 00:02:00 - 2016-09-10 11:56:00 
+#>    time step (s):  min: 180     max:  16320 
 ```

@@ -9,7 +9,7 @@ R base functions for inspecting a polar volume (`pvol`) object.
 summary(object, ...)
 
 # S3 method for class 'pvol'
-print(x, digits = max(3L, getOption("digits") - 3L), ...)
+print(x, digits = max(3L, getOption("digits") - 3L), references = TRUE, ...)
 
 is.pvol(x)
 
@@ -35,6 +35,13 @@ dim(x)
 
   minimal number of *significant* digits, see
   [`print.default`](https://rdrr.io/r/base/print.default.html).
+
+- references:
+
+  Logical indicating whether to print the references for the pvol
+  object. If `TRUE` and the object contains references in
+  `x$attributes$references`, these will be printed in author-year
+  format. Default is `TRUE`.
 
 ## Value
 
@@ -91,7 +98,6 @@ pvol # Same as summary(pvol) or print(pvol)
 #>        radar:  seang 
 #>       source:  WMO:02606,RAD:SE50,PLC:Angelholm,NOD:seang,ORG:82,CTY:643,CMT:Swedish radar 
 #> nominal time:  2015-10-18 18:00:00 
-#> 
 
 # Get dimensions
 dim(pvol)
@@ -120,4 +126,21 @@ pvol$scans
 #> elevation angle:  2.5 deg
 #>            dims:  480 bins x 360 rays
 #> 
+
+# Print with references (shown by default if the object contains references)
+print(pvol)
+#>                Polar volume (class pvol)
+#> 
+#>      # scans:  3 
+#>        radar:  seang 
+#>       source:  WMO:02606,RAD:SE50,PLC:Angelholm,NOD:seang,ORG:82,CTY:643,CMT:Swedish radar 
+#> nominal time:  2015-10-18 18:00:00 
+# To suppress references printing
+print(pvol, references = FALSE)
+#>                Polar volume (class pvol)
+#> 
+#>      # scans:  3 
+#>        radar:  seang 
+#>       source:  WMO:02606,RAD:SE50,PLC:Angelholm,NOD:seang,ORG:82,CTY:643,CMT:Swedish radar 
+#> nominal time:  2015-10-18 18:00:00 
 ```

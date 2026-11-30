@@ -601,6 +601,8 @@ Other useful functions.
 - [`sunrise()`](http://adriaandokter.com/bioRad/dev/reference/sunrise_sunset.md)
   [`sunset()`](http://adriaandokter.com/bioRad/dev/reference/sunrise_sunset.md)
   : Calculate sunrise or sunset for a time and place
+- [`get_bibliography()`](http://adriaandokter.com/bioRad/dev/reference/get_bibliography.md)
+  : Get bibliography from an object
 
 # Articles
 
