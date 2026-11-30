@@ -55,7 +55,7 @@ following the approach by Shi et al. (2025).</p>
 <span>  slow <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  fast <span class="op">=</span> <span class="fl">8</span>,</span>
 <span>  drop_slow_component <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  drop_missing <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  drop_missing <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  keep_mixture <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">u_wind</span>,</span>
 <span>  <span class="va">v_wind</span>,</span>
@@ -70,7 +70,7 @@ following the approach by Shi et al. (2025).</p>
 <span>  slow <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  fast <span class="op">=</span> <span class="fl">8</span>,</span>
 <span>  drop_slow_component <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  drop_missing <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  drop_missing <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  keep_mixture <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  u_wind <span class="op">=</span> <span class="st">"u_wind"</span>,</span>
 <span>  v_wind <span class="op">=</span> <span class="st">"v_wind"</span>,</span>
@@ -84,7 +84,7 @@ following the approach by Shi et al. (2025).</p>
 <span>  slow <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  fast <span class="op">=</span> <span class="fl">8</span>,</span>
 <span>  drop_slow_component <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  drop_missing <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  drop_missing <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  keep_mixture <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  u_wind <span class="op">=</span> <span class="st">"u_wind"</span>,</span>
 <span>  v_wind <span class="op">=</span> <span class="st">"v_wind"</span></span>
@@ -122,7 +122,7 @@ heading for fast component, when FALSE for slow component.</p></dd>
 
 <dt id="arg-drop-missing">drop_missing<a class="anchor" aria-label="anchor" href="#arg-drop-missing"></a></dt>
 <dd><p>Values <code>eta</code> without an associated ground speed
-and wind speed are set to NA when <code>TRUE</code>, or returned unaltered when <code>FALSE</code> (default).</p></dd>
+and wind speed are set to NaN when <code>TRUE</code> (default), or returned unaltered when <code>FALSE</code>.</p></dd>
 
 
 <dt id="arg-keep-mixture">keep_mixture<a class="anchor" aria-label="anchor" href="#arg-keep-mixture"></a></dt>
@@ -339,7 +339,7 @@ single-polarization weather radar data. Remote Sensing. 2021 May 19;13(10):1989 
 <span class="r-in"><span><span class="fu">clean_mixture</span><span class="op">(</span><span class="fl">100</span>,u<span class="op">=</span><span class="op">-</span><span class="fl">13</span>,v<span class="op">=</span><span class="fl">13</span>,u_wind<span class="op">=</span><span class="cn">NaN</span>,v_wind<span class="op">=</span><span class="fl">6</span>, fast<span class="op">=</span><span class="fl">8</span>, slow<span class="op">=</span><span class="fl">1</span><span class="op">)</span><span class="op">[</span><span class="st">"eta"</span><span class="op">]</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>U component of wind contains non finite values</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $eta</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 100</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] NaN</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># set reflectivity to NaN when one of the speed components is not a number:</span></span></span>
 <span class="r-in"><span><span class="fu">clean_mixture</span><span class="op">(</span><span class="fl">100</span>,u<span class="op">=</span><span class="op">-</span><span class="fl">13</span>,v<span class="op">=</span><span class="fl">13</span>,u_wind<span class="op">=</span><span class="cn">NaN</span>,v_wind<span class="op">=</span><span class="fl">6</span>, fast<span class="op">=</span><span class="fl">8</span>, slow<span class="op">=</span><span class="fl">1</span>, drop_missing<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span><span class="st">"eta"</span><span class="op">]</span></span></span>

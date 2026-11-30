@@ -2,6 +2,13 @@
 
 ## bioRad 0.12.0.9000
 
+### New features
+
+- [`integrate_profile()`](http://adriaandokter.com/bioRad/dev/reference/integrate_profile.md)
+  now includes quantities added by
+  [`clean_mixture()`](http://adriaandokter.com/bioRad/dev/reference/clean_mixture.md)
+  ([\#785](https://github.com/adokter/bioRad/issues/785)).
+
 - [`filter_precip()`](http://adriaandokter.com/bioRad/dev/reference/filter_precip.md)
   now preserves missing values in `dens`, `eta`, and `dbz`
   ([\#758](https://github.com/adokter/bioRad/issues/758)).
@@ -11,7 +18,29 @@
   require `CARTO_API_KEY` with current mapping dependencies.
 
 - [`apply_mistnet()`](http://adriaandokter.com/bioRad/dev/reference/apply_mistnet.md)
-  now accepts `pvol` objects in addition to pvolfiles.
+  now accepts `pvol` objects in addition to pvolfiles
+  ([\#788](https://github.com/adokter/bioRad/issues/788)).
+
+- Improve axis labels for
+  [`map()`](http://adriaandokter.com/bioRad/dev/reference/map.md) and
+  provide option not to plot the radar
+  ([\#773](https://github.com/adokter/bioRad/issues/773)).
+
+- [`clean_mixture()`](http://adriaandokter.com/bioRad/dev/reference/clean_mixture.md)
+  argument `drop_missing` is now `TRUE` by default
+  ([\#787](https://github.com/adokter/bioRad/issues/787)).
+
+### Bugfixes
+
+- Bugfix
+  [`calculate_param()`](http://adriaandokter.com/bioRad/dev/reference/calculate_param.md)
+  when using `ifelse`
+  ([\#770](https://github.com/adokter/bioRad/issues/770)).
+
+- Bugfix
+  [`integrate_profile()`](http://adriaandokter.com/bioRad/dev/reference/integrate_profile.md)
+  for height-integrated speed quantities (`u`,`v`,`ff`) in vpts objects
+  ([\#782](https://github.com/adokter/bioRad/issues/782)).
 
 - Bugfix
   [`calculate_param()`](http://adriaandokter.com/bioRad/dev/reference/calculate_param.md)

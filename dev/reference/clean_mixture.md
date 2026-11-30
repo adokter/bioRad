@@ -14,7 +14,7 @@ clean_mixture(
   slow = 1,
   fast = 8,
   drop_slow_component = TRUE,
-  drop_missing = FALSE,
+  drop_missing = TRUE,
   keep_mixture = FALSE,
   u_wind,
   v_wind,
@@ -29,7 +29,7 @@ clean_mixture(
   slow = 1,
   fast = 8,
   drop_slow_component = TRUE,
-  drop_missing = FALSE,
+  drop_missing = TRUE,
   keep_mixture = FALSE,
   u_wind = "u_wind",
   v_wind = "v_wind",
@@ -43,7 +43,7 @@ clean_mixture(
   slow = 1,
   fast = 8,
   drop_slow_component = TRUE,
-  drop_missing = FALSE,
+  drop_missing = TRUE,
   keep_mixture = FALSE,
   u_wind = "u_wind",
   v_wind = "v_wind"
@@ -84,7 +84,7 @@ clean_mixture(
 - drop_missing:
 
   Values `eta` without an associated ground speed and wind speed are set
-  to NA when `TRUE`, or returned unaltered when `FALSE` (default).
+  to NaN when `TRUE` (default), or returned unaltered when `FALSE`.
 
 - keep_mixture:
 
@@ -331,7 +331,7 @@ clean_mixture(100,u=-13,v=13,u_wind=-7,v_wind=6, fast=8, slow=1, keep_mixture=TR
 clean_mixture(100,u=-13,v=13,u_wind=NaN,v_wind=6, fast=8, slow=1)["eta"]
 #> Warning: U component of wind contains non finite values
 #> $eta
-#> [1] 100
+#> [1] NaN
 #> 
 # set reflectivity to NaN when one of the speed components is not a number:
 clean_mixture(100,u=-13,v=13,u_wind=NaN,v_wind=6, fast=8, slow=1, drop_missing=TRUE)["eta"]
