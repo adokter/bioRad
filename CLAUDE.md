@@ -31,11 +31,7 @@ Run R commands via `Rscript -e "..."` in the terminal:
 
 # Architecture & Dependencies
 - `R/`: Core package logic. Group helpers in `R/utils.R`.
-- `inst/`: Static files bundled with the package.
-- `mistnet/`: C++ function for linking to libtorch for the mistnet pytorch segmentation model.
-- `src/`: C libraries, libhlhdf, librave, libiris2odim and librsl are external dependencies, only libvol2bird contains code specific to this r package.
-- `src/includes`: includes the header files for the C libraries
+- `inst/`: Static files bundled with the package, primarily polar volume and vertical profile data for testing.
 - `tests/`: includes unit tests for testthat
-- `tools/`: includes helper functions for finding installed dependencies, called as part of the C build system
-- `vignettes/`: include a vol2birdR vignette
+- `vignettes/`: includes bioRad vignettes
 - Check `DESCRIPTION` before using a new package; do not introduce heavy dependencies without asking first.
