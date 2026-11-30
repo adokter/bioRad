@@ -292,6 +292,21 @@ integrate_profile.vp <- function(x, alt_min = 0, alt_max = Inf, alpha = NA,
     output$u_wind <- stats::weighted.mean(get_quantity(x,"u_wind"), weight_densdh, na.rm = TRUE)
     output$v_wind <- stats::weighted.mean(get_quantity(x,"v_wind"), weight_densdh, na.rm = TRUE)
   }
+  if("mixture_eta" %in% names(x$data)){
+    output$mixture_vir <- sum(get_quantity(x, "mixture_eta") * dh, na.rm = TRUE)
+  }
+  quantities <- c("mixture_u", "mixture_v", "mixture_airspeed", "mixture_heading")
+  present <- quantities[quantities %in% names(x$data)]
+  output[present] <- lapply(present, function(q) {
+    stats::weighted.mean(get_quantity(x, q), weight_densdh, na.rm = TRUE)
+  })
+  if(all(c("f", "mixture_eta") %in% names(x$data))){
+    eta_slow <- sum(get_quantity(x, "f") * get_quantity(x, "mixture_eta") * (!is.na(get_quantity(x, "ff"))) * dh, na.rm = TRUE)
+    # mixture_vir above includes layers without speeds,
+    # eta_mixture below excludes layers without speeds:
+    eta_mixture <- sum(get_quantity(x, "mixture_eta") * (!is.na(get_quantity(x, "ff"))) * dh, na.rm = TRUE)
+    output$f <- eta_slow/eta_mixture
+  }
 
   class(output) <- c("vpi", "data.frame")
   rownames(output) <- NULL
