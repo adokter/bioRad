@@ -269,6 +269,34 @@ guess_file_type <- function(file_path, n_lines = 5) {
   }
 }
 
+#' Normalize deprecated `height_reference = "ground"` to `"terrain"`
+#'
+#' `"ground"` was the historical bioRad value for digital-elevation-model
+#' referenced heights. The VPTS CSV schema standardised on `"terrain"`,
+#' and bioRad follows suit. `"ground"` is still accepted as a synonym.
+#'
+#' @param x Character vector of `height_reference` values.
+#' @param warn When `TRUE`, emit a one-shot lifecycle deprecation warning
+#'   whenever a value is rewritten. Use `FALSE` for silent rewrites of
+#'   stored data (e.g. legacy files read from disk).
+#' @returns `x` with any `"ground"` replaced by `"terrain"`.
+#' @noRd
+rename_height_reference_ground <- function(x, warn = TRUE) {
+  if (is.null(x)) return(x)
+  idx <- !is.na(x) & x == "ground"
+  if (any(idx)) {
+    if (warn) {
+      lifecycle::deprecate_warn(
+        "0.13.0",
+        I('`height_reference = "ground"`'),
+        I('`height_reference = "terrain"`')
+      )
+    }
+    x[idx] <- "terrain"
+  }
+  x
+}
+
 #' Default `height_reference` to `"sea"` when absent from VPTS data
 #'
 #' Older VPTS CSV data predate the `height_reference` column of the VPTS

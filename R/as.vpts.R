@@ -85,6 +85,9 @@ as.vpts <- function(data) {
   )
 
   height_reference_levels <- c("sea", "antenna", "terrain")
+  data[["height_reference"]] <- rename_height_reference_ground(
+    data[["height_reference"]], warn = FALSE
+  )
   height_reference_values <- stats::na.omit(unique(data[["height_reference"]]))
   unknown_height_reference <- setdiff(height_reference_values, height_reference_levels)
   if (length(unknown_height_reference) > 0) {
