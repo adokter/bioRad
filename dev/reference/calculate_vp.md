@@ -142,8 +142,9 @@ calculate_vp(
 
 - height_reference:
 
-  Character. One of `sea`, `antenna` or `ground` for specifying the
+  Character. One of `sea`, `antenna` or `terrain` for specifying the
   reference height for the profile altitude bins. Default `sea` level.
+  `"ground"` is accepted as a deprecated synonym for `"terrain"`.
 
 - ground_height_param:
 
@@ -371,7 +372,7 @@ names(data_dem) <- "HGHT"
 example_pvol <- add_param(example_pvol, data_dem, "HGHT")
 
 # calculate a profile relative to ground level:
-vp_ground <- calculate_vp(example_pvol, height_reference="ground", ground_height_param="HGHT")
+vp_ground <- calculate_vp(example_pvol, height_reference="terrain", ground_height_param="HGHT")
 
 }
 # }

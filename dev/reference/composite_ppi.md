@@ -72,7 +72,7 @@ composite_ppi(
   [`terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html)
   with a CRS. When specified this raster topology is used for the
   output, and nx, ny, res arguments are ignored. When
-  `height_reference = "ground"` the raster values should contain the
+  `height_reference = "terrain"` the raster values should contain the
   ground height digital elevation in meters.
 
 - method:

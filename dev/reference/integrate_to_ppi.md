@@ -93,7 +93,7 @@ integrate_to_ppi(
   [`terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html)
   with a CRS. When specified this raster topology is used for the
   output, and nx, ny, res arguments are ignored. When
-  `height_reference = "ground"` the raster values should contain the
+  `height_reference = "terrain"` the raster values should contain the
   ground height digital elevation in meters.
 
 - lat:
@@ -143,8 +143,10 @@ integrate_to_ppi(
 
 - height_reference:
 
-  Character. Either `sea` (default) for range correction relative to sea
-  level, or `ground` for range correction relative to ground level.
+  Character. One of `sea` (default) for range correction relative to sea
+  level, `antenna` for range correction relative to the radar antenna,
+  or `terrain` for range correction relative to ground level. `"ground"`
+  is accepted as a deprecated synonym for `"terrain"`.
 
 ## Value
 
@@ -320,9 +322,9 @@ names(data_dem) <- "HGHT"
 # add DEM data to the polar volume:
 pvol_ground <- add_param(pvol, data_dem, "HGHT")
 # compute a profile relative to ground:
-vp_ground   <- calculate_vp(pvol_ground, n_layer = 60, h_layer = 50, height_reference = "ground")
+vp_ground   <- calculate_vp(pvol_ground, n_layer = 60, h_layer = 50, height_reference = "terrain")
 # apply the range correction:
-ppi_ground  <- integrate_to_ppi(pvol_ground, vp_ground, height_reference = "ground",
+ppi_ground  <- integrate_to_ppi(pvol_ground, vp_ground, height_reference = "terrain",
                                 raster = data_dem)
 }
 }

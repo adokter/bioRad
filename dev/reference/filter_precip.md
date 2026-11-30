@@ -125,7 +125,7 @@ plot(regularize_vpts(example_vpts), quantity='DBZH')
 # Apply posthoc filter to remove profiles during precipitation events:
 # (regularization is applied to visualize removed profiles)
 my_vpts <- regularize_vpts(filter_precip(example_vpts, drop=TRUE))
-#> projecting on 360 seconds interval grid...
+#> projecting on 300 seconds interval grid...
 # verify that rain events have been removed:
 plot(my_vpts, quantity='DBZH')
 
