@@ -3,6 +3,11 @@
 ## New features
 * `integrate_profile()` now includes quantities added by `clean_mixture()` (#785).
 
+* `filter_precip()` now preserves missing values in `dens`, `eta`, and `dbz` (#758).
+
+* `map()` now defaults to OpenStreetMap, which needs no API key. CARTO basemaps
+  require `CARTO_API_KEY` with current mapping dependencies.
+
 * `apply_mistnet()` now accepts `pvol` objects in addition to pvolfiles (#788).
 
 * Improve axis labels for `map()` and provide option not to plot the radar (#773).
