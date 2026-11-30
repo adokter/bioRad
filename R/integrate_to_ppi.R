@@ -420,7 +420,7 @@ determine_height_reference <- function(vp){
     height_ref <- vp$data$height_reference[1]
   }
   if(is.null(height_ref)) height_ref <- "sea"
-  return(height_ref)
+  as.character(height_ref)
 }
 
 # Helper function to calculate expected eta, vectorizing over range

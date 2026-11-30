@@ -99,6 +99,8 @@ read_vpts_csv <- function(files, data_frame = FALSE) {
   #  ))
   #)
 
+  data <- fill_height_reference(data)
+
   #Validate the data
   validate_vpts(data)
 

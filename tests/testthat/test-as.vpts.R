@@ -71,6 +71,53 @@ test_that("values are set to the first for multi-value attributes", {
 
 })
 
+# Legacy VPTS data (v1.0) without a `height_reference` column (or
+# with it imported as all-NA logical, e.g. by readr::read_csv when the source
+# lacks the column) should default to "sea" rather than failing validation.
+test_that("as.vpts() defaults missing height_reference to 'sea'", {
+  file <- system.file("extdata", "example_vpts.csv", package = "bioRad")
+  vpts_df <- read_vpts(file, data_frame = TRUE)
+
+  # column missing entirely
+  df_missing <- vpts_df
+  df_missing$height_reference <- NULL
+  expect_no_warning(
+    res_missing <- as.vpts(df_missing),
+    message = "height_reference"
+  )
+  expect_true(is.vpts(res_missing))
+
+  # stored as a factor with the schema enum as levels
+  stored <- res_missing$attributes$how$height_reference
+  expect_s3_class(stored, "factor")
+  expect_identical(levels(stored), c("sea", "antenna", "terrain"))
+  expect_identical(as.character(stored), "sea")
+  expect_false("height_reference" %in% names(res_missing$data))
+
+  # inserted directly after `height`
+  df_inserted <- fill_height_reference(df_missing)
+  expect_equal(
+    which(names(df_inserted) == "height_reference"),
+    which(names(df_inserted) == "height") + 1L
+  )
+
+  # column present but all-NA logical (the getRad::get_vpts case)
+  df_na <- vpts_df
+  df_na$height_reference <- NA
+  expect_true(is.logical(df_na$height_reference))
+  expect_no_warning(
+    res_na <- as.vpts(df_na),
+    message = "height_reference"
+  )
+  expect_true(is.vpts(res_na))
+  expect_identical(as.character(res_na$attributes$how$height_reference), "sea")
+
+  # unknown values are rejected
+  df_bad <- vpts_df
+  df_bad$height_reference <- "ground"
+  expect_error(as.vpts(df_bad), "Unknown.*height_reference")
+})
+
 # Test that duplicate profiles are identified
 test_that("profiles with identical timestamps are identified", {
   file <- system.file("extdata", "example_vpts.csv", package = "bioRad")
