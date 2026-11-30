@@ -14,6 +14,8 @@
 
 * `clean_mixture()` argument `drop_missing` is now `TRUE` by default (#787).
 
+* Print references when they are included in the `vpts` or `pvol` object. To retrieve use `get_bibliography()` (#794).
+
 ## Bugfixes
 
 * Bugfix `calculate_param()` when using `ifelse` (#770).
@@ -28,7 +30,6 @@
 
 * Silence 'callGeneric' warning when reading NEXRAD pvolfile (#800).
 
-* Print references when they are included in the `vpts` or `pvol` object. To retrieve use `get_bibliography`.
 
 # bioRad 0.12.0 
 
