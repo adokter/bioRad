@@ -30,6 +30,11 @@
   argument `drop_missing` is now `TRUE` by default
   ([\#787](https://github.com/adokter/bioRad/issues/787)).
 
+- Print references when they are included in the `vpts` or `pvol`
+  object. To retrieve use
+  [`get_bibliography()`](http://adriaandokter.com/bioRad/dev/reference/get_bibliography.md)
+  ([\#794](https://github.com/adokter/bioRad/issues/794)).
+
 ### Bugfixes
 
 - Bugfix
@@ -59,9 +64,6 @@
 
 - Silence ‘callGeneric’ warning when reading NEXRAD pvolfile
   ([\#800](https://github.com/adokter/bioRad/issues/800)).
-
-- Print references when they are included in the `vpts` or `pvol`
-  object. To retrieve use `get_bibliography`.
 
 ## bioRad 0.12.0
 
