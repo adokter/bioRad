@@ -355,7 +355,7 @@ read_pvolfile_scan <- function(file, scan, param, radar, datetime, geo, attribut
 }
 
 read_pvolfile_quantity <- function(file, quantity, radar, datetime, geo, dtype) {
-  data <- rhdf5::h5read(file, quantity)$data
+  data <- h5read_quiet(file, quantity)$data
   # convert storage mode from raw to numeric:
   storage.mode(data) <- "numeric"
   attr <- rhdf5::h5readAttributes(file, paste(quantity, "/what", sep = ""))

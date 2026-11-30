@@ -16,9 +16,17 @@
 
 ## Bugfixes
 
-* bugfix `calculate_param()` when using `ifelse` (#770).
+* Bugfix `calculate_param()` when using `ifelse` (#770).
 
-* bugfix `integrate_profile()` for height-integrated speed quantities (`u`,`v`,`ff`) in vpts objects (#782).
+* Bugfix `integrate_profile()` for height-integrated speed quantities (`u`,`v`,`ff`) in vpts objects (#782).
+
+* Bugfix `calculate_param()` when using `ifelse` (#770).
+
+* Improve axis labels for `map()` and provide option not to plot the radar (#773).
+
+* Bugfix `integrate_profile()` for height-integrated speed quantities (`u`,`v`,`ff`) in vpts objects (#782).
+
+* Silence 'callGeneric' warning when reading NEXRAD pvolfile (#800).
 
 # bioRad 0.12.0 
 

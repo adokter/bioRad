@@ -125,7 +125,7 @@ read_odim_profile_data <- function(file, group) {
   undetect <- whatgroup$undetect
   gain <- whatgroup$gain
   offset <- whatgroup$offset
-  data <- rhdf5::h5read(file, sprintf("%s/data", group))[1, ]
+  data <- h5read_quiet(file, sprintf("%s/data", group))[1, ]
   data <- replace(data, data == nodata, NA)
   data <- replace(data, data == undetect, NaN)
   offset + gain * data
