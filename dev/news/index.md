@@ -13,7 +13,7 @@
 - [`apply_mistnet()`](http://adriaandokter.com/bioRad/dev/reference/apply_mistnet.md)
   now accepts `pvol` objects in addition to pvolfiles.
 
-- bugfix
+- Bugfix
   [`calculate_param()`](http://adriaandokter.com/bioRad/dev/reference/calculate_param.md)
   when using `ifelse`
   ([\#770](https://github.com/adokter/bioRad/issues/770)).
@@ -23,10 +23,13 @@
   provide option not to plot the radar
   ([\#773](https://github.com/adokter/bioRad/issues/773)).
 
-- bugfix
+- Bugfix
   [`integrate_profile()`](http://adriaandokter.com/bioRad/dev/reference/integrate_profile.md)
   for height-integrated speed quantities (`u`,`v`,`ff`) in vpts objects
   ([\#782](https://github.com/adokter/bioRad/issues/782)).
+
+- Silence ‘callGeneric’ warning when reading NEXRAD pvolfile
+  ([\#800](https://github.com/adokter/bioRad/issues/800)).
 
 ## bioRad 0.12.0
 
