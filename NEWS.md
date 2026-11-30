@@ -1,11 +1,24 @@
 # bioRad 0.12.0.9000
 
+## New features
+* `integrate_profile()` now includes quantities added by `clean_mixture()` (#785).
+
 * `filter_precip()` now preserves missing values in `dens`, `eta`, and `dbz` (#758).
 
 * `map()` now defaults to OpenStreetMap, which needs no API key. CARTO basemaps
   require `CARTO_API_KEY` with current mapping dependencies.
 
-* `apply_mistnet()` now accepts `pvol` objects in addition to pvolfiles.
+* `apply_mistnet()` now accepts `pvol` objects in addition to pvolfiles (#788).
+
+* Improve axis labels for `map()` and provide option not to plot the radar (#773).
+
+* `clean_mixture()` argument `drop_missing` is now `TRUE` by default (#787).
+
+## Bugfixes
+
+* Bugfix `calculate_param()` when using `ifelse` (#770).
+
+* Bugfix `integrate_profile()` for height-integrated speed quantities (`u`,`v`,`ff`) in vpts objects (#782).
 
 * Bugfix `calculate_param()` when using `ifelse` (#770).
 

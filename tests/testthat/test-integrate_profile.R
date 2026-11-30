@@ -95,3 +95,49 @@ test_that("vpts and vp height integration are identical", {
   vpi_vpts <- subset(integrate_profile(example_vpts[1]), select = -c(mt, rt))
   expect_equal(vpi_vp,vpi_vpts)
 })
+
+test_that("integrate_profile() returns clean_mixture quantities when present", {
+  # add dummy wind values so that clean_mixture() can run
+  vp <- example_vp
+  vp$data$u_wind <- seq(-1,-8, length.out=dim(vp)[1])
+  vp$data$v_wind <- seq(0,-3, length.out=dim(vp)[1])
+  vpts <- example_vpts
+  vpts$data$u_wind <- matrix(data=seq(0,10, length.out=dim(vpts)[2]),nrow=dim(vpts)[2],ncol=dim(vpts)[1])
+  vpts$data$v_wind <- matrix(data=seq(-2,6, length.out=dim(vpts)[2]),nrow=dim(vpts)[2],ncol=dim(vpts)[1])
+
+  mixture_cols <- c("mixture_vir", "mixture_u", "mixture_v", "mixture_airspeed", "mixture_heading")
+
+  # with keep_mixture=TRUE, integrate_profile output has mixture quantities and f
+  vp_clean <- clean_mixture(vp, keep_mixture=TRUE)
+  vpts_clean <- clean_mixture(vpts, keep_mixture=TRUE)
+  vpi_vp <- integrate_profile(vp_clean)
+  vpi_vpts <- integrate_profile(vpts_clean)
+  expect_true(all(c(mixture_cols, "f") %in% names(vpi_vp)))
+  expect_true(all(c(mixture_cols, "f") %in% names(vpi_vpts)))
+
+  # with keep_mixture=FALSE (default), integrate_profile output has no mixture quantities and no f
+  vp_clean_nokeep <- clean_mixture(vp)
+  vpts_clean_nokeep <- clean_mixture(vpts)
+  expect_false(any(c(mixture_cols, "f") %in% names(integrate_profile(vp_clean_nokeep))))
+  expect_false(any(c(mixture_cols, "f") %in% names(integrate_profile(vpts_clean_nokeep))))
+
+  # without clean_mixture at all, output also has no mixture quantities
+  expect_false(any(c(mixture_cols, "f") %in% names(integrate_profile(vp))))
+  expect_false(any(c(mixture_cols, "f") %in% names(integrate_profile(vpts))))
+
+  # f is a proportion, so always between 0 and 1
+  expect_true(all(vpi_vp$f >= 0 & vpi_vp$f <= 1, na.rm = TRUE))
+  expect_true(all(vpi_vpts$f >= 0 & vpi_vpts$f <= 1, na.rm = TRUE))
+
+  # mixture_vir is the vertical integral of the original (pre-clean) eta, so
+  # it should not depend on slow/fast
+  vpts_fastbird <- clean_mixture(vpts, fast=100, slow=0, keep_mixture=TRUE)
+  expect_equal(integrate_profile(vpts_fastbird)$mixture_vir, vpi_vpts$mixture_vir)
+
+  # when all reflectivity is assigned to the slow component (f=1 everywhere),
+  # the retained (fast) vir integrates to 0
+  vpts_allslow <- clean_mixture(vpts, fast=1000, slow=999, keep_mixture=TRUE)
+  vpi_allslow <- integrate_profile(vpts_allslow)
+  expect_true(all(vpi_allslow$f == 1, na.rm = TRUE))
+  expect_equal(max(vpi_allslow$vir, na.rm = TRUE), 0)
+})
