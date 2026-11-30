@@ -19,6 +19,21 @@ is.nan.data.frame <- function(x) {
   do.call(cbind, lapply(x, is.nan))
 }
 
+# Wrapper around rhdf5::h5read that muffles the `callGeneric` deprecation
+# warning fired by rhdf5 >= 2.50. ODIM-H5 datasets are plain numeric/raw
+# arrays, so the class-based post-processing the warning refers to does not
+# apply. Once rhdf5 removes the argument, this wrapper can be removed.
+h5read_quiet <- function(...) {
+  withCallingHandlers(
+    rhdf5::h5read(...),
+    warning = function(w) {
+      if (grepl("callGeneric", conditionMessage(w), fixed = TRUE)) {
+        invokeRestart("muffleWarning")
+      }
+    }
+  )
+}
+
 
 #' Skip test if missing dependencies for mapping
 #'
