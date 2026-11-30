@@ -112,9 +112,10 @@ test_that("as.vpts() defaults missing height_reference to 'sea'", {
   expect_true(is.vpts(res_na))
   expect_identical(as.character(res_na$attributes$how$height_reference), "sea")
 
-  # unknown values are rejected
+  # unknown values are rejected ("ground" is accepted as a deprecated synonym
+  # for "terrain" and therefore does NOT count as unknown here)
   df_bad <- vpts_df
-  df_bad$height_reference <- "ground"
+  df_bad$height_reference <- "stratosphere"
   expect_error(as.vpts(df_bad), "Unknown.*height_reference")
 })
 

@@ -305,7 +305,7 @@ rename_height_reference_ground <- function(x, warn = TRUE) {
 #' [readr::read_csv()] on a column that is not present in the source) we fill
 #' it in with `"sea"` so the data validates against the current schema.
 #'
-#' @param df A data frame of VPTS data, prior to [validate_vpts()].
+#' @param df A data frame of VPTS data, prior to `validate_vpts()`.
 #' @returns The same data frame, with `height_reference` populated with
 #'   `"sea"` where it was missing or all `NA`.
 #' @noRd

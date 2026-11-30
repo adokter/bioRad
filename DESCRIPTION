@@ -29,6 +29,7 @@ Depends:
     R (>= 4.1.0)
 Imports:
     assertthat,
+    cli,
     curl,
     dplyr (>= 1.1.0),
     fields,

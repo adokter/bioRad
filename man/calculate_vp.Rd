@@ -99,8 +99,9 @@ profile.}
 \item{h_layer}{Numeric. Width of altitude layers to use in generated profile,
 in m.}
 
-\item{height_reference}{Character. One of \code{sea}, \code{antenna} or \code{ground} for
-specifying the reference height for the profile altitude bins. Default \code{sea} level.}
+\item{height_reference}{Character. One of \code{sea}, \code{antenna} or \code{terrain} for
+specifying the reference height for the profile altitude bins. Default \code{sea} level.
+\code{"ground"} is accepted as a deprecated synonym for \code{"terrain"}.}
 
 \item{ground_height_param}{Character. The scan parameter name of the polar volume
 containing ground height information. Default \code{HGHT}.}
@@ -287,7 +288,7 @@ names(data_dem) <- "HGHT"
 example_pvol <- add_param(example_pvol, data_dem, "HGHT")
 
 # calculate a profile relative to ground level:
-vp_ground <- calculate_vp(example_pvol, height_reference="ground", ground_height_param="HGHT")
+vp_ground <- calculate_vp(example_pvol, height_reference="terrain", ground_height_param="HGHT")
 
 }
 }

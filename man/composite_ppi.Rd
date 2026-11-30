@@ -43,7 +43,7 @@ To use a WSG84 (lat,lon) projection, use crs="+proj=longlat +datum=WGS84"}
 
 \item{raster}{(optional) \code{raster::RasterLayer} or \code{terra::SpatRaster} with a CRS. When specified
 this raster topology is used for the output, and nx, ny, res arguments are ignored.
-When \code{height_reference = "ground"} the raster values should contain
+When \code{height_reference = "terrain"} the raster values should contain
 the ground height digital elevation in meters.}
 
 \item{method}{Character (vector). Compositing method(s), either \code{mean},

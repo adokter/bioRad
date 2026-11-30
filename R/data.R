@@ -63,6 +63,7 @@
 ## example_vp was created with:
 # vpfile <- system.file("extdata", "profile.h5", package = "bioRad")
 # example_vp <- read_vpfiles(vpfile)
+# example_vp$attributes$how$height_reference <- factor("sea", levels = c("sea", "antenna", "terrain"))
 # save(example_vp, file = "data/example_vp.rda")
 
 ## example_vpts was created with
@@ -74,6 +75,7 @@
 # sd_vvp_threshold(example_vpts) <- 2
 # example_vpts$attributes$where$lat <- 42.2
 # example_vpts$attributes$where$lon <- -75.98
+# example_vpts$attributes$how$height_reference <- factor("sea", levels = c("sea", "antenna", "terrain"))
 # save(example_vpts, file = "data/example_vpts.rda", compress = "xz")
 
 ## vpts_schema was created with
