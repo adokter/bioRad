@@ -19,3 +19,5 @@ inst/extdata/vpts.txt.zip
 ^Meta$
 ^rosm\.cache$
 ^CITATION\.cff$
+^CLAUDE\.md$
+^\.claude$

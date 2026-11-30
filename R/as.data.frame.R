@@ -86,8 +86,13 @@ as.data.frame.vp <- function(x, row.names = NULL, optional = FALSE, geo = TRUE,
       ))
     }
   }
-  # add height and datetime as a column
-  output <- cbind(datetime = x$datetime, height = output$height, output)
+  # add height, height_reference and datetime as a column
+  output <- cbind(
+    datetime = x$datetime,
+    height = output$height,
+    height_reference = determine_height_reference(x),
+    output
+  )
   output$height <- NULL
   # add radar name
   output <- cbind(radar = x$radar, output, stringsAsFactors = FALSE)
@@ -155,13 +160,15 @@ as.data.frame.vpts <- function(x, row.names = NULL, optional = FALSE,
       ))
     }
   }
-  # add height and datetime as a column
+  # add height, height_reference and datetime as a column
   output <- cbind(
     datetime = as.POSIXct(
       c(t(replicate(length(x$height), x$datetime))),
       origin = "1970-1-1", tz = "UTC"
     ),
-    height = rep(x$height, length(x$datetime)), output
+    height = rep(x$height, length(x$datetime)),
+    height_reference = determine_height_reference(x),
+    output
   )
   # add radar name
   output <- cbind(radar = x$radar, output, stringsAsFactors = FALSE)

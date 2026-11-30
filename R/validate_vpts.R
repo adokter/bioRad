@@ -44,15 +44,22 @@ validate_vpts <- function(df) {
         if (!is.null(field_schema)) {
 
             field_data <- df[[field]]
-            # Validate type
-            type_valid <- switch(as.character(field_schema$type),
-                                 string = is.character(field_data),
-                                 number = is.numeric(field_data),
-                                 integer = is.integer(field_data) || (is.numeric(field_data) && all(field_data == floor(field_data), na.rm=TRUE)),
-                                 datetime = inherits(field_data, "POSIXct") || inherits(field_data, "POSIXt"),
-                                 boolean = is.logical(field_data),
-                                 stop("Unsupported type specified in schema for field: ",field)
-                                 )
+            # Validate type. All-NA columns pass regardless of carrier type:
+            # read.csv() imports a column with no non-NA values as logical,
+            # which is a data-loading artefact, not a schema violation.
+            if (all(is.na(field_data))) {
+              type_valid <- TRUE
+            } else {
+              type_valid <- switch(as.character(field_schema$type),
+                                   string = is.character(field_data) || is.factor(field_data),
+                                   number = is.numeric(field_data),
+                                   integer = is.integer(field_data) || (is.numeric(field_data) && all(field_data == floor(field_data), na.rm=TRUE)),
+                                   datetime = inherits(field_data, "POSIXct") || inherits(field_data, "POSIXt") ||
+                                       (is.character(field_data) && (is.na(field_schema$format) || validate_datetime_format(field_data, field_schema$format))),
+                                   boolean = is.logical(field_data),
+                                   stop("Unsupported type specified in schema for field: ",field)
+                                   )
+            }
 
             if (!type_valid) {
                 issues <- c(issues, glue::glue("Type validation failed for {field}"))

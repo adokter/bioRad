@@ -43,6 +43,17 @@
 #' example_vpts
 "example_vpts"
 
+#' ENRAM-defined VPTS schema
+#'
+#' A dataset containing the schema definitions for VPTS data validation.
+#' @rdname vpts_schema
+#' @keywords internal
+#' @returns A list object containing the data model for the standard VPTS exchange format.
+#' @examples
+#' # Reload vpts_schema from package (e.g. in case it was altered)
+#' data(vpts_schema)
+"vpts_schema"
+
 ## example_scan was created with:
 # pvolfile <- system.file("extdata", "volume.h5", package = "bioRad")
 # pvol <- read_pvolfile(pvolfile)
@@ -52,6 +63,7 @@
 ## example_vp was created with:
 # vpfile <- system.file("extdata", "profile.h5", package = "bioRad")
 # example_vp <- read_vpfiles(vpfile)
+# example_vp$attributes$how$height_reference <- factor("sea", levels = c("sea", "antenna", "terrain"))
 # save(example_vp, file = "data/example_vp.rda")
 
 ## example_vpts was created with
@@ -63,15 +75,11 @@
 # sd_vvp_threshold(example_vpts) <- 2
 # example_vpts$attributes$where$lat <- 42.2
 # example_vpts$attributes$where$lon <- -75.98
+# example_vpts$attributes$how$height_reference <- factor("sea", levels = c("sea", "antenna", "terrain"))
 # save(example_vpts, file = "data/example_vpts.rda", compress = "xz")
 
-#' ENRAM-defined VPTS schema
-#'
-#' A dataset containing the schema definitions for VPTS data validation.
-#' @rdname vpts_schema
-#' @keywords internal
-#' @returns A list object containing the data model for the standard VPTS exchange format.
-#' @examples
-#' # Reload vpts_schema from package (e.g. in case it was altered)
-#' data(vpts_schema)
-"vpts_schema"
+## vpts_schema was created with
+# vpts_schema <- jsonlite::fromJSON(system.file("extdata", "vpts-csv-table-schema.json", package = "bioRad"))
+# save(vpts_schema, file = "data/vpts_schema.rda")
+
+

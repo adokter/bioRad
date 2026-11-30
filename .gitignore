@@ -48,3 +48,6 @@ pkgdown/*
 # rosm cache
 rosm.cache/
 rosm.cache
+
+# Default R graphics device output from test runs
+Rplots.pdf

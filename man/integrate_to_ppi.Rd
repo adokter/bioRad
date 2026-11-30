@@ -57,7 +57,7 @@ estimated in \code{vp}. Either \code{DBZH}, \code{DBZV}, \code{DBZ}, \code{TH}, 
 
 \item{raster}{(optional) \code{raster::RasterLayer} or \code{terra::SpatRaster} with a CRS. When specified
 this raster topology is used for the output, and nx, ny, res arguments are ignored.
-When \code{height_reference = "ground"} the raster values should contain
+When \code{height_reference = "terrain"} the raster values should contain
 the ground height digital elevation in meters.}
 
 \item{lat}{Latitude of the radar, in degrees. If missing taken from \code{pvol}.}
@@ -85,8 +85,10 @@ output. One or multiple of \code{VIR}, \code{VID}, \code{R}, \code{overlap}, \co
 
 \item{rp}{Numeric. Earth polar radius, in km.}
 
-\item{height_reference}{Character. Either \code{sea} (default) for range correction relative to
-sea level, or \code{ground} for range correction relative to ground level.}
+\item{height_reference}{Character. One of \code{sea} (default) for range correction relative to
+sea level, \code{antenna} for range correction relative to the radar antenna, or \code{terrain}
+for range correction relative to ground level. \code{"ground"} is accepted as a deprecated
+synonym for \code{"terrain"}.}
 }
 \value{
 A \code{ppi} object with the following parameters:
@@ -230,9 +232,9 @@ names(data_dem) <- "HGHT"
 # add DEM data to the polar volume:
 pvol_ground <- add_param(pvol, data_dem, "HGHT")
 # compute a profile relative to ground:
-vp_ground   <- calculate_vp(pvol_ground, n_layer = 60, h_layer = 50, height_reference = "ground")
+vp_ground   <- calculate_vp(pvol_ground, n_layer = 60, h_layer = 50, height_reference = "terrain")
 # apply the range correction:
-ppi_ground  <- integrate_to_ppi(pvol_ground, vp_ground, height_reference = "ground",
+ppi_ground  <- integrate_to_ppi(pvol_ground, vp_ground, height_reference = "terrain",
                                 raster = data_dem)
 }
 }

@@ -49,8 +49,9 @@
 #'   profile.
 #' @param h_layer Numeric. Width of altitude layers to use in generated profile,
 #'   in m.
-#' @param height_reference Character. One of `sea`, `antenna` or `ground` for
+#' @param height_reference Character. One of `sea`, `antenna` or `terrain` for
 #' specifying the reference height for the profile altitude bins. Default `sea` level.
+#' `"ground"` is accepted as a deprecated synonym for `"terrain"`.
 #' @param ground_height_param Character. The scan parameter name of the polar volume
 #' containing ground height information. Default `HGHT`.
 #' @param nyquist_min Numeric. Minimum Nyquist velocity of scans to include, in
@@ -230,7 +231,7 @@
 #' example_pvol <- add_param(example_pvol, data_dem, "HGHT")
 #'
 #' # calculate a profile relative to ground level:
-#' vp_ground <- calculate_vp(example_pvol, height_reference="ground", ground_height_param="HGHT")
+#' vp_ground <- calculate_vp(example_pvol, height_reference="terrain", ground_height_param="HGHT")
 #'
 #' }
 #' }
@@ -375,9 +376,10 @@ calculate_vp <- function(file, vpfile = "", pvolfile_out = "",
     h_layer > 0,
     msg = "`h_layer` must be a positive number."
   )
+  height_reference <- rename_height_reference_ground(height_reference)
   assertthat::assert_that(
-    height_reference %in% c("sea", "ground", "antenna"),
-    msg = "`height_reference` must be either `sea`, `ground`, or `antenna`."
+    height_reference %in% c("sea", "antenna", "terrain"),
+    msg = "`height_reference` must be either `sea`, `antenna`, or `terrain`."
   )
   assertthat::assert_that(
     is.character(ground_height_param),
@@ -430,7 +432,9 @@ calculate_vp <- function(file, vpfile = "", pvolfile_out = "",
     config$rangeMax <- range_max
     config$nLayers <- n_layer
     config$layerThickness <- h_layer
-    config$heightReference <- height_reference
+    # vol2birdR's heightReference enum still spells the digital-elevation case
+    # as "ground"; translate back for the underlying library call.
+    config$heightReference <- if (height_reference == "terrain") "ground" else height_reference
     config$groundHeightParam <- ground_height_param
     config$minNyquist <- nyquist_min
     config$maxNyquistDealias <- nyquist_max_dealias

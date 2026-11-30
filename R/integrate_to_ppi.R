@@ -26,10 +26,12 @@
 #' @param lon Latitude of the radar, in degrees. If missing taken from `pvol`.
 #' @param raster (optional) `raster::RasterLayer` or `terra::SpatRaster` with a CRS. When specified
 #' this raster topology is used for the output, and nx, ny, res arguments are ignored.
-#' When `height_reference = "ground"` the raster values should contain
+#' When `height_reference = "terrain"` the raster values should contain
 #' the ground height digital elevation in meters.
-#' @param height_reference Character. Either `sea` (default) for range correction relative to
-#' sea level, or `ground` for range correction relative to ground level.
+#' @param height_reference Character. One of `sea` (default) for range correction relative to
+#' sea level, `antenna` for range correction relative to the radar antenna, or `terrain`
+#' for range correction relative to ground level. `"ground"` is accepted as a deprecated
+#' synonym for `"terrain"`.
 #' @returns A `ppi` object with the following parameters:
 #' * `VIR`: the vertically integrated reflectivity in cm^2/km^2
 #' * `VID`: the vertically integrated density in 1/km^2
@@ -162,9 +164,9 @@
 #' # add DEM data to the polar volume:
 #' pvol_ground <- add_param(pvol, data_dem, "HGHT")
 #' # compute a profile relative to ground:
-#' vp_ground   <- calculate_vp(pvol_ground, n_layer = 60, h_layer = 50, height_reference = "ground")
+#' vp_ground   <- calculate_vp(pvol_ground, n_layer = 60, h_layer = 50, height_reference = "terrain")
 #' # apply the range correction:
-#' ppi_ground  <- integrate_to_ppi(pvol_ground, vp_ground, height_reference = "ground",
+#' ppi_ground  <- integrate_to_ppi(pvol_ground, vp_ground, height_reference = "terrain",
 #'                                 raster = data_dem)
 #' }
 #' }
@@ -286,10 +288,11 @@ integrate_to_ppi <- function(pvol, vp, nx = 100, ny = 100, xlim, ylim, zlim = c(
   assertthat::assert_that(assertthat::is.number(re))
   assertthat::assert_that(assertthat::is.number(rp))
 
-  height_reference <- rlang::arg_match(height_reference,c("sea","antenna", "ground"))
-  if(height_reference == "ground"){
+  height_reference <- rename_height_reference_ground(height_reference)
+  height_reference <- rlang::arg_match(height_reference, c("sea", "antenna", "terrain"))
+  if(height_reference == "terrain"){
     assertthat::assert_that(inherits(raster,"RasterLayer"),
-    msg="For estimations relative to ground level (`height_reference = \"ground\"`),
+    msg="For estimations relative to ground level (`height_reference = \"terrain\"`),
     provide a digital elevation map using argument `raster`")
   }
 
@@ -331,7 +334,7 @@ integrate_to_ppi <- function(pvol, vp, nx = 100, ny = 100, xlim, ylim, zlim = c(
     )
 
     # add ground height level as a scan parameter:
-    if(height_reference == "ground"){
+    if(height_reference == "terrain"){
       pvol = add_param(pvol, raster, "HGHT")
     }
 
@@ -420,7 +423,7 @@ determine_height_reference <- function(vp){
     height_ref <- vp$data$height_reference[1]
   }
   if(is.null(height_ref)) height_ref <- "sea"
-  return(height_ref)
+  rename_height_reference_ground(as.character(height_ref), warn = FALSE)
 }
 
 # Helper function to calculate expected eta, vectorizing over range
@@ -536,7 +539,7 @@ add_expected_eta_to_scan <- function(scan, vp, quantity = "dens",
   scan$params$eta <- eta
 
   # calculate the effective antenna height, relative to ground, sea or antenna level:
-  if(height_reference == "ground"){
+  if(height_reference == "terrain"){
     distance <- rep(distance, nazim)
     effective_antenna <- antenna - c(scan$params$HGHT)
   }

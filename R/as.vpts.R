@@ -18,6 +18,8 @@ as.vpts <- function(data) {
       dplyr::rename(DBZH = "dbz_all")
   }
 
+  data <- fill_height_reference(data)
+
   validate_vpts(data)
 
   # Silencing "no visible binding" NOTES
@@ -82,6 +84,28 @@ as.vpts <- function(data) {
     msg = "`data` must contain data of a single radar."
   )
 
+  height_reference_levels <- c("sea", "antenna", "terrain")
+  data[["height_reference"]] <- rename_height_reference_ground(
+    data[["height_reference"]], warn = FALSE
+  )
+  height_reference_values <- stats::na.omit(unique(data[["height_reference"]]))
+  unknown_height_reference <- setdiff(height_reference_values, height_reference_levels)
+  if (length(unknown_height_reference) > 0) {
+    cli::cli_abort(c(
+      "Unknown {.field height_reference} value{?s}: {.val {unknown_height_reference}}.",
+      i = "Allowed values are {.val {height_reference_levels}}."
+    ))
+  }
+  if (length(height_reference_values) > 1) {
+    cli::cli_warn(
+      "Multiple {.field height_reference} values found ({.val {height_reference_values}}); storing only first ({.val {height_reference_values[1]}}) as the functional attribute."
+    )
+  }
+  height_reference <- factor(
+    height_reference_values[1],
+    levels = height_reference_levels
+  )
+
   data <- dplyr::mutate(
     data,
     radar = as.factor(radar),
@@ -137,7 +161,7 @@ as.vpts <- function(data) {
   wavelength <- first_values$radar_wavelength
 
   # column names not to store in the vpts$data slot
-  radvars_exclude <- c("radar","datetime","height","rcs","sd_vvp_threshold","radar_latitude","radar_longitude","radar_height","radar_wavelength")
+  radvars_exclude <- c("radar","datetime","height","height_reference","rcs","sd_vvp_threshold","radar_latitude","radar_longitude","radar_height","radar_wavelength")
   # radvars to include in vpts$data slot
   radvars <- names(data)[!names(data) %in% radvars_exclude]
 
@@ -175,7 +199,7 @@ as.vpts <- function(data) {
         lon = lon,
         lat = lat
       ),
-      how = data.frame(wavelength = wavelength, rcs_bird = rcs, sd_vvp_thresh = sd_vvp_threshold)
+      how = data.frame(wavelength = wavelength, rcs_bird = rcs, sd_vvp_thresh = sd_vvp_threshold, height_reference = height_reference)
     ),
     regular = regular
   )

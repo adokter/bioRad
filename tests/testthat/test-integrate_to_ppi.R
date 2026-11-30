@@ -426,11 +426,21 @@ test_that("integrate_to_ppi() validates the height_reference argument", {
     integrate_to_ppi(example_pvol, example_vp, height_reference = "not_a_reference"),
     regexp = "height_reference"
   )
-  # "ground" requires a digital elevation raster to be supplied
+  # "terrain" requires a digital elevation raster to be supplied
   expect_error(
-    integrate_to_ppi(example_pvol, example_vp, height_reference = "ground"),
+    integrate_to_ppi(example_pvol, example_vp, height_reference = "terrain"),
     regexp = "provide a digital elevation map",
     fixed = TRUE
+  )
+
+  # "ground" is still accepted as a deprecated synonym for "terrain"
+  expect_warning(
+    expect_error(
+      integrate_to_ppi(example_pvol, example_vp, height_reference = "ground"),
+      regexp = "provide a digital elevation map",
+      fixed = TRUE
+    ),
+    regexp = 'height_reference = "ground"'
   )
 })
 
@@ -467,7 +477,7 @@ test_that("integrate_to_ppi() computes an antenna-referenced ppi", {
   expect_true(all(c("VIR", "VID", "R") %in% names(ppi_antenna$data)))
 })
 
-test_that("integrate_to_ppi() computes a ground-referenced ppi", {
+test_that("integrate_to_ppi() computes a terrain-referenced ppi", {
   data(example_vp)
   pvolfile <- system.file("extdata", "volume.h5", package = "bioRad")
   example_pvol <- read_pvolfile(pvolfile)
@@ -476,21 +486,21 @@ test_that("integrate_to_ppi() computes a ground-referenced ppi", {
   dem <- make_dem(example_pvol)
   expect_s4_class(dem, "SpatRaster")
 
-  # flag the profile as ground-referenced to avoid a mismatch warning
-  vp_ground <- example_vp
-  vp_ground$attributes$how$height_reference <- "ground"
+  # flag the profile as terrain-referenced to avoid a mismatch warning
+  vp_terrain <- example_vp
+  vp_terrain$attributes$how$height_reference <- "terrain"
 
-  ppi_ground <- integrate_to_ppi(
-    example_pvol, vp_ground,
-    height_reference = "ground", raster = dem
+  ppi_terrain <- integrate_to_ppi(
+    example_pvol, vp_terrain,
+    height_reference = "terrain", raster = dem
   )
-  expect_s3_class(ppi_ground, "ppi")
-  expect_true(all(c("VIR", "VID", "R") %in% names(ppi_ground$data)))
+  expect_s3_class(ppi_terrain, "ppi")
+  expect_true(all(c("VIR", "VID", "R") %in% names(ppi_terrain$data)))
   # the varied DEM should yield finite (computed) values, not an all-NA result
-  expect_true(any(is.finite(ppi_ground$data@data$VIR)))
+  expect_true(any(is.finite(ppi_terrain$data@data$VIR)))
 })
 
-test_that("ground reference with a flat sea-level DEM equals the sea reference", {
+test_that("terrain reference with a flat sea-level DEM equals the sea reference", {
   data(example_vp)
   pvolfile <- system.file("extdata", "volume.h5", package = "bioRad")
   example_pvol <- read_pvolfile(pvolfile)
@@ -499,19 +509,19 @@ test_that("ground reference with a flat sea-level DEM equals the sea reference",
   # to the sea-level case, so both references must yield the same result.
   dem <- make_dem(example_pvol, height = 0)
 
-  vp_ground <- example_vp
-  vp_ground$attributes$how$height_reference <- "ground"
+  vp_terrain <- example_vp
+  vp_terrain$attributes$how$height_reference <- "terrain"
 
-  ppi_ground <- integrate_to_ppi(
-    example_pvol, vp_ground,
-    height_reference = "ground", raster = dem
+  ppi_terrain <- integrate_to_ppi(
+    example_pvol, vp_terrain,
+    height_reference = "terrain", raster = dem
   )
   ppi_sea <- integrate_to_ppi(example_pvol, example_vp, raster = dem)
 
   # ppi$data is an sp SpatialGridDataFrame; read the VIR column directly so the
   # comparison needs neither the raster nor terra package.
-  vals_ground <- ppi_ground$data@data$VIR
+  vals_terrain <- ppi_terrain$data@data$VIR
   vals_sea <- ppi_sea$data@data$VIR
   finite <- is.finite(vals_sea)
-  expect_equal(vals_ground[finite], vals_sea[finite])
+  expect_equal(vals_terrain[finite], vals_sea[finite])
 })

@@ -269,6 +269,59 @@ guess_file_type <- function(file_path, n_lines = 5) {
   }
 }
 
+#' Normalize deprecated `height_reference = "ground"` to `"terrain"`
+#'
+#' `"ground"` was the historical bioRad value for digital-elevation-model
+#' referenced heights. The VPTS CSV schema standardised on `"terrain"`,
+#' and bioRad follows suit. `"ground"` is still accepted as a synonym.
+#'
+#' @param x Character vector of `height_reference` values.
+#' @param warn When `TRUE`, emit a one-shot lifecycle deprecation warning
+#'   whenever a value is rewritten. Use `FALSE` for silent rewrites of
+#'   stored data (e.g. legacy files read from disk).
+#' @returns `x` with any `"ground"` replaced by `"terrain"`.
+#' @noRd
+rename_height_reference_ground <- function(x, warn = TRUE) {
+  if (is.null(x)) return(x)
+  idx <- !is.na(x) & x == "ground"
+  if (any(idx)) {
+    if (warn) {
+      lifecycle::deprecate_warn(
+        "0.13.0",
+        I('`height_reference = "ground"`'),
+        I('`height_reference = "terrain"`')
+      )
+    }
+    x[idx] <- "terrain"
+  }
+  x
+}
+
+#' Default `height_reference` to `"sea"` when absent from VPTS data
+#'
+#' Older VPTS CSV data predate the `height_reference` column of the VPTS
+#' schema v.1.1. Those datasets used sea level as the implicit reference, so when
+#' the column is missing (or imported as all-`NA` logical, e.g. by
+#' [readr::read_csv()] on a column that is not present in the source) we fill
+#' it in with `"sea"` so the data validates against the current schema.
+#'
+#' @param df A data frame of VPTS data, prior to `validate_vpts()`.
+#' @returns The same data frame, with `height_reference` populated with
+#'   `"sea"` where it was missing or all `NA`.
+#' @noRd
+fill_height_reference <- function(df) {
+  missing <- !"height_reference" %in% names(df)
+  if (missing || all(is.na(df[["height_reference"]]))) {
+    df[["height_reference"]] <- "sea"
+  }
+  if (missing && "height" %in% names(df)) {
+    cols <- setdiff(names(df), "height_reference")
+    height_pos <- match("height", cols)
+    df <- df[, append(cols, "height_reference", after = height_pos)]
+  }
+  df
+}
+
 #' Identify minimum required package version of dependencies.
 #'
 #' Identify the minimum required package version of dependencies
