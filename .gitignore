@@ -51,3 +51,5 @@ rosm.cache
 
 # Default R graphics device output from test runs
 Rplots.pdf
+
+CRAN-SUBMISSION

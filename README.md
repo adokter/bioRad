@@ -113,8 +113,8 @@ for more details.
 bioRad can read weather radar data (= polar volumes) in the
 [`ODIM`](http://eumetnet.eu/wp-content/uploads/2017/01/OPERA_hdf_description_2014.pdf)
 format and formats supported by the [RSL
-library](https://trmm-fc.gsfc.nasa.gov/trmm_gv/software/rsl/), such as
-NEXRAD data. NEXRAD data (US) are [available as open
+library](https://github.com/adokter/rsl/), such as NEXRAD data. NEXRAD
+data (US) are [available as open
 data](https://www.ncei.noaa.gov/nexradinv/) and on
 [AWS](https://registry.opendata.aws/noaa-nexrad/).
 
