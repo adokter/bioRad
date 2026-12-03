@@ -102,6 +102,7 @@ ppi
 # plot the ppi:
 plot(ppi)
 
+\donttest{
 # extract the DBZH scan parameter of the volume to a new
 # object 'param':
 param <- get_param(example_scan, "VRADH")
@@ -114,6 +115,7 @@ ppi
 
 # plot the ppi:
 plot(ppi)
+}
 }
 \seealso{
 Other ppi calculation functions:

@@ -33,6 +33,7 @@
 #' # plot the ppi:
 #' plot(ppi)
 #'
+#' \donttest{
 #' # extract the DBZH scan parameter of the volume to a new
 #' # object 'param':
 #' param <- get_param(example_scan, "VRADH")
@@ -45,6 +46,7 @@
 #'
 #' # plot the ppi:
 #' plot(ppi)
+#' }
 project_as_ppi <- function(x, grid_size = 500, range_max = 50000,
                            project = TRUE, ylim = NULL, xlim = NULL, raster = NA, k = 4 / 3, re = 6378, rp = 6357) {
   UseMethod("project_as_ppi", x)
