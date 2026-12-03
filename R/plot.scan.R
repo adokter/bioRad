@@ -65,20 +65,22 @@ plot.scan <- function(x, param, xlim = c(0, 100000),
   colorscale <- color_scale_fill(param, zlim, na.value)
   # extract the scan parameter
   y <- NULL # dummy asignment to suppress devtools check warning
-  data <- do.call(function(y) x$params[[y]], list(param))
-  # remove the param class label, to enable raster function
-  class(data) <- "matrix"
-  # convert to points
-  dimraster <- dim(data)
+  values <- do.call(function(y) x$params[[y]], list(param))
+  class(values) <- "matrix"
+  nrange <- dim(values)[1]
+  nazim <- dim(values)[2]
 
   rscale <- x$geo$rscale
   ascale <- x$geo$ascale
   rstart <- max(c(0, x$geo$rstart), na.rm = TRUE)
   astart <- max(c(0, x$geo$astart), na.rm = TRUE)
 
-  data <- raster::as.data.frame(raster::flip(raster::raster(t(data), ymn = astart, ymx = astart + 360, xmn = rstart, xmx = rstart + rscale * dimraster[1]), direction = "y"), xy = TRUE)
-  # change the name from "layer" to the parameter names
-  names(data) <- c("range", "azimuth", param)
+  data <- data.frame(
+    range = rep(rstart + (seq_len(nrange) - 0.5) * rscale, each = nazim),
+    azimuth = rep(astart + (seq_len(nazim) - 0.5) * (360 / nazim), times = nrange),
+    v = as.vector(t(values))
+  )
+  names(data)[3] <- param
 
   # bring z-values within plotting range
   index <- which(data[, 3] < zlim[1])
