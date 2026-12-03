@@ -58,10 +58,10 @@ model (ODIM), see Table 16 in the
 }
 }
 \examples{
+\donttest{
 # Plot reflectivity
 plot(example_scan, param = "DBZH")
 
-\donttest{
 # Change the range of reflectivities to plot, from -10 to 10 dBZ
 plot(example_scan, param = "DBZH", zlim = c(-10, 10))
 

@@ -33,10 +33,10 @@
 #' model (ODIM), see Table 16 in the
 #' [ODIM specification](https://github.com/adokter/vol2bird/blob/master/doc/OPERA2014_O4_ODIM_H5-v2.2.pdf).
 #' @examples
+#' \donttest{
 #' # Plot reflectivity
 #' plot(example_scan, param = "DBZH")
 #'
-#' \donttest{
 #' # Change the range of reflectivities to plot, from -10 to 10 dBZ
 #' plot(example_scan, param = "DBZH", zlim = c(-10, 10))
 #'
