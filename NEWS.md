@@ -1,24 +1,22 @@
-# bioRad (development version)
+:# bioRad (development version)
 
 # bioRad 0.13.0
 
 ## New features
-* `integrate_profile()` now includes quantities added by `clean_mixture()` (#783,#785).
-
-* `map()` now defaults to OpenStreetMap, which needs no API key. CARTO basemaps
-  require `CARTO_API_KEY` with current mapping dependencies (#798).
+* `integrate_profile()` now calculates height-integrated quantities added by `clean_mixture()` (#783,#785).
 
 * `apply_mistnet()` now accepts `pvol` objects in addition to pvolfiles (#788).
 
 * Improve axis labels for `map()` and provide option not to plot the radar (#773).
-
-* `integrate_profile()` now calculates height-integrated quantities added by `clean_mixture()` (#784)
 
 * Print references when they are included in the `vpts` or `pvol` object. To retrieve use `get_bibliography()` (#794).
 
 ## Changes
 * Option for argument `height_reference` changed from `ground` to `terrain` for profiles calculated relative to the
 terrain height in `integrate_to_ppi()` and `calculate_vp()` (#795).
+
+* `map()` now defaults to OpenStreetMap, which needs no API key. CARTO basemaps
+require `CARTO_API_KEY` with current mapping dependencies (#798).
 
 * bioRad is now compatible with VPTS CSV 1.1 format (#769).
 
