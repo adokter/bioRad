@@ -31,10 +31,11 @@ The `sd_vvp` threshold in m/s.
 
 ## See also
 
-- [`sd_vvp_threshold()<-`](http://adriaandokter.com/bioRad/reference/sd_vvp_threshold-set.md)
-  for setting the `sd_vvp` threshold of an object.
-
-- [`rcs()`](http://adriaandokter.com/bioRad/reference/rcs.md)
+Other profile metadata functions:
+[`attribute_table()`](http://adriaandokter.com/bioRad/reference/attribute_table.md),
+[`check_night()`](http://adriaandokter.com/bioRad/reference/check_night.md),
+[`doy_noy`](http://adriaandokter.com/bioRad/reference/doy_noy.md),
+[`rcs()`](http://adriaandokter.com/bioRad/reference/rcs.md)
 
 ## Examples
 

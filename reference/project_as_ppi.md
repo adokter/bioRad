@@ -108,6 +108,12 @@ The returned PPI is in Azimuthal Equidistant Projection.
 - `project_as_ppi(scan)`: Project multiple `ppi`'s for all scan
   parameters in a scan
 
+## See also
+
+Other ppi calculation functions:
+[`composite_ppi()`](http://adriaandokter.com/bioRad/reference/composite_ppi.md),
+[`integrate_to_ppi()`](http://adriaandokter.com/bioRad/reference/integrate_to_ppi.md)
+
 ## Examples
 
 ``` r
@@ -120,10 +126,6 @@ example_scan
 #> elevation angle:  0.5 deg
 #>            dims:  480 bins x 360 rays
 
-# plot the scan:
-plot(example_scan)
-
-
 # make PPIs for all scan parameters in the scan:
 ppi <- project_as_ppi(example_scan)
 
@@ -132,9 +134,10 @@ ppi
 #>                Plan position indicator (class ppi)
 #> 
 #>   parameters:  DBZH VRADH RHOHV ZDR PHIDP 
-#>         dims:  201 x 201 pixels
+#>         dims:  200 x 201 pixels
 #> 
 
+# \donttest{
 # plot the ppi:
 plot(ppi)
 
@@ -151,9 +154,11 @@ ppi
 #>                Plan position indicator (class ppi)
 #> 
 #>   parameters:  VRADH 
-#>         dims:  201 x 201 pixels
+#>         dims:  200 x 201 pixels
 #> 
 
 # plot the ppi:
 plot(ppi)
+
+# }
 ```

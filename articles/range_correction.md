@@ -10,9 +10,9 @@ options("sp_evolution_status" = 2L)
 library(bioRad)
 ```
 
-    ## Welcome to bioRad version 0.12.0
+    ## Welcome to bioRad version 0.13.0
 
-    ## using vol2birdR version 1.3.0 (MistNet not installed)
+    ## using vol2birdR version 1.3.2 (MistNet not installed)
 
 ## 2 Beam propagation
 

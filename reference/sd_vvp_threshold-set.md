@@ -38,10 +38,14 @@ attribute.
 
 ## See also
 
-- [`sd_vvp_threshold()`](http://adriaandokter.com/bioRad/reference/sd_vvp_threshold.md)
-  for getting the `sd_vvp` threshold of an object.
-
-- [`rcs()<-`](http://adriaandokter.com/bioRad/reference/rcs-set.md)
+Other profile manipulation functions:
+[`bind_into_vpts()`](http://adriaandokter.com/bioRad/reference/bind_into_vpts.md),
+[`c.vp()`](http://adriaandokter.com/bioRad/reference/c.vp.md),
+[`clean_mixture()`](http://adriaandokter.com/bioRad/reference/clean_mixture.md),
+[`filter_precip()`](http://adriaandokter.com/bioRad/reference/filter_precip.md),
+[`filter_vpts()`](http://adriaandokter.com/bioRad/reference/filter_vpts.md),
+[`rcs<-()`](http://adriaandokter.com/bioRad/reference/rcs-set.md),
+[`regularize_vpts()`](http://adriaandokter.com/bioRad/reference/regularize_vpts.md)
 
 ## Examples
 

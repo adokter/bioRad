@@ -54,6 +54,16 @@ list_vpts_aloft(
 
 A character vector of aloft urls
 
+## See also
+
+Other profile read functions:
+[`download_vpfiles()`](http://adriaandokter.com/bioRad/reference/download_vpfiles.md),
+[`is.vpfile()`](http://adriaandokter.com/bioRad/reference/is.vpfile.md),
+[`read_cajun()`](http://adriaandokter.com/bioRad/reference/read_cajun.md),
+[`read_vpfiles()`](http://adriaandokter.com/bioRad/reference/read_vpfiles.md),
+[`read_vpts()`](http://adriaandokter.com/bioRad/reference/read_vpts.md),
+[`select_vpfiles()`](http://adriaandokter.com/bioRad/reference/select_vpfiles.md)
+
 ## Examples
 
 ``` r

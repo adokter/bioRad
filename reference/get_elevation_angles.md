@@ -31,7 +31,20 @@ The elevation angle(s) in degrees.
 
 ## See also
 
-- [`get_scan()`](http://adriaandokter.com/bioRad/reference/get_scan.md)
+Other pvol functions:
+[`summary.pvol()`](http://adriaandokter.com/bioRad/reference/summary.pvol.md),
+[`tidyverse`](http://adriaandokter.com/bioRad/reference/tidyverse.md)
+
+Other scan functions:
+[`example_scan`](http://adriaandokter.com/bioRad/reference/example_scan.md),
+[`get_scan()`](http://adriaandokter.com/bioRad/reference/get_scan.md),
+[`plot.scan()`](http://adriaandokter.com/bioRad/reference/plot.scan.md),
+[`summary.scan()`](http://adriaandokter.com/bioRad/reference/summary.scan.md),
+[`tidyverse`](http://adriaandokter.com/bioRad/reference/tidyverse.md)
+
+Other param functions:
+[`get_param()`](http://adriaandokter.com/bioRad/reference/get_param.md),
+[`summary.param()`](http://adriaandokter.com/bioRad/reference/summary.param.md)
 
 ## Examples
 

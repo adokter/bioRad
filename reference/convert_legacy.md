@@ -28,9 +28,10 @@ An updated object of the same class as the input.
 
 ## See also
 
-- [`summary.vp()`](http://adriaandokter.com/bioRad/reference/summary.vp.md)
-
-- [`summary.vpts()`](http://adriaandokter.com/bioRad/reference/summary.vpts.md)
+Other conversion functions:
+[`dbz_to_eta()`](http://adriaandokter.com/bioRad/reference/dbz_to_eta.md),
+[`eta_to_dbz()`](http://adriaandokter.com/bioRad/reference/eta_to_dbz.md),
+[`nyquist_velocity()`](http://adriaandokter.com/bioRad/reference/nyquist_velocity.md)
 
 ## Examples
 

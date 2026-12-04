@@ -75,7 +75,9 @@ convert it to a vector (e.g. `c(DBZH)`, see examples).
 
 ## See also
 
-- [`get_param()`](http://adriaandokter.com/bioRad/reference/get_param.md)
+Other scan manipulation functions:
+[`add_param()`](http://adriaandokter.com/bioRad/reference/add_param.md),
+[`apply_mistnet()`](http://adriaandokter.com/bioRad/reference/apply_mistnet.md)
 
 ## Examples
 
@@ -122,7 +124,6 @@ if (require(dplyr, quietly = TRUE)) {
 #>        radar:  seang 
 #>       source:  WMO:02606,RAD:SE50,PLC:Angelholm,NOD:seang,ORG:82,CTY:643,CMT:Swedish radar 
 #> nominal time:  2015-10-18 18:00:00 
-#> 
 
 # it also works for ppis
 ppi <- project_as_ppi(example_scan)
@@ -130,6 +131,6 @@ calculate_param(ppi, exp(DBZH))
 #>                Plan position indicator (class ppi)
 #> 
 #>   parameters:  DBZH VRADH RHOHV ZDR PHIDP exp(DBZH) 
-#>         dims:  201 x 201 pixels
+#>         dims:  200 x 201 pixels
 #> 
 ```

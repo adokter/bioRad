@@ -103,6 +103,13 @@ Commonly available parameters are:
 
 - `ZDR`: (Logged) differential reflectivity (dB)
 
+## See also
+
+Other pvol read functions:
+[`download_pvolfiles()`](http://adriaandokter.com/bioRad/reference/download_pvolfiles.md),
+[`is.pvolfile()`](http://adriaandokter.com/bioRad/reference/is.pvolfile.md),
+[`write_pvolfile()`](http://adriaandokter.com/bioRad/reference/write_pvolfile.md)
+
 ## Examples
 
 ``` r
@@ -124,7 +131,6 @@ example_pvol
 #>        radar:  seang 
 #>       source:  WMO:02606,RAD:SE50,PLC:Angelholm,NOD:seang,ORG:82,CTY:643,CMT:Swedish radar 
 #> nominal time:  2015-10-18 18:00:00 
-#> 
 
 # print summary info for the scans in the polar volume:
 example_pvol$scans

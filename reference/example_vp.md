@@ -20,7 +20,10 @@ An example object of type `vp` which represents a vertical profile.
 
 ## See also
 
-- [`summary.vp()`](http://adriaandokter.com/bioRad/reference/summary.vp.md)
+Other vp functions:
+[`get_quantity()`](http://adriaandokter.com/bioRad/reference/get_quantity.md),
+[`plot.vp()`](http://adriaandokter.com/bioRad/reference/plot.vp.md),
+[`summary.vp()`](http://adriaandokter.com/bioRad/reference/summary.vp.md)
 
 ## Examples
 

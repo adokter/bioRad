@@ -40,6 +40,12 @@ add_param(x, raster, param)
 The object `x` with an added parameter, extracting data from the raster
 specified by `raster`.
 
+## See also
+
+Other scan manipulation functions:
+[`apply_mistnet()`](http://adriaandokter.com/bioRad/reference/apply_mistnet.md),
+[`calculate_param()`](http://adriaandokter.com/bioRad/reference/calculate_param.md)
+
 ## Examples
 
 ``` r
@@ -84,7 +90,17 @@ example_pvol |>
 #> Note: Elevation units are in meters.
 #> Zoom: 8
 #> Fetching 4 missing tiles
-#>   |                                                                              |                                                                      |   0%  |                                                                              |==================                                                    |  25%  |                                                                              |===================================                                   |  50%  |                                                                              |====================================================                  |  75%  |                                                                              |======================================================================| 100%
+#> 
+  |                                                                            
+  |                                                                      |   0%
+  |                                                                            
+  |==================                                                    |  25%
+  |                                                                            
+  |===================================                                   |  50%
+  |                                                                            
+  |====================================================                  |  75%
+  |                                                                            
+  |======================================================================| 100%
 #> ...complete!
 
 # }

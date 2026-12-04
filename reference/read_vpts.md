@@ -36,14 +36,22 @@ read_vpts(files, data_frame = FALSE, ...)
 
 `vpts` object.
 
+## See also
+
+Other profile read functions:
+[`download_vpfiles()`](http://adriaandokter.com/bioRad/reference/download_vpfiles.md),
+[`is.vpfile()`](http://adriaandokter.com/bioRad/reference/is.vpfile.md),
+[`list_vpts_aloft()`](http://adriaandokter.com/bioRad/reference/list_vpts_aloft.md),
+[`read_cajun()`](http://adriaandokter.com/bioRad/reference/read_cajun.md),
+[`read_vpfiles()`](http://adriaandokter.com/bioRad/reference/read_vpfiles.md),
+[`select_vpfiles()`](http://adriaandokter.com/bioRad/reference/select_vpfiles.md)
+
 ## Examples
 
 ``` r
 ## read a vertical profile time series in VPTS CSV format:
 vptsfile <- system.file("extdata", "example_vpts.csv", package = "bioRad")
 read_vpts(vptsfile)
-#> Warning: Validation issues found: Type validation failed for vcp
-#> Warning: Validation issues found: Type validation failed for vcp
 #>                    Regular time series of vertical profiles (class vpts)
 #> 
 #>            radar:  bewid 

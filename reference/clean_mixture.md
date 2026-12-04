@@ -14,7 +14,7 @@ clean_mixture(
   slow = 1,
   fast = 8,
   drop_slow_component = TRUE,
-  drop_missing = FALSE,
+  drop_missing = TRUE,
   keep_mixture = FALSE,
   u_wind,
   v_wind,
@@ -29,7 +29,7 @@ clean_mixture(
   slow = 1,
   fast = 8,
   drop_slow_component = TRUE,
-  drop_missing = FALSE,
+  drop_missing = TRUE,
   keep_mixture = FALSE,
   u_wind = "u_wind",
   v_wind = "v_wind",
@@ -43,7 +43,7 @@ clean_mixture(
   slow = 1,
   fast = 8,
   drop_slow_component = TRUE,
-  drop_missing = FALSE,
+  drop_missing = TRUE,
   keep_mixture = FALSE,
   u_wind = "u_wind",
   v_wind = "v_wind"
@@ -84,7 +84,7 @@ clean_mixture(
 - drop_missing:
 
   Values `eta` without an associated ground speed and wind speed are set
-  to NA when `TRUE`, or returned unaltered when `FALSE` (default).
+  to NaN when `TRUE` (default), or returned unaltered when `FALSE`.
 
 - keep_mixture:
 
@@ -207,6 +207,17 @@ the slow component.
   data. Remote Sensing. 2021 May 19;13(10):1989
   [doi:10.3390/rs13101989](https://doi.org/10.3390/rs13101989) .
 
+## See also
+
+Other profile manipulation functions:
+[`bind_into_vpts()`](http://adriaandokter.com/bioRad/reference/bind_into_vpts.md),
+[`c.vp()`](http://adriaandokter.com/bioRad/reference/c.vp.md),
+[`filter_precip()`](http://adriaandokter.com/bioRad/reference/filter_precip.md),
+[`filter_vpts()`](http://adriaandokter.com/bioRad/reference/filter_vpts.md),
+[`rcs<-()`](http://adriaandokter.com/bioRad/reference/rcs-set.md),
+[`regularize_vpts()`](http://adriaandokter.com/bioRad/reference/regularize_vpts.md),
+[`sd_vvp_threshold<-()`](http://adriaandokter.com/bioRad/reference/sd_vvp_threshold-set.md)
+
 ## Examples
 
 ``` r
@@ -319,7 +330,7 @@ clean_mixture(100,u=-13,v=13,u_wind=-7,v_wind=6, fast=8, slow=1, keep_mixture=TR
 clean_mixture(100,u=-13,v=13,u_wind=NaN,v_wind=6, fast=8, slow=1)["eta"]
 #> Warning: U component of wind contains non finite values
 #> $eta
-#> [1] 100
+#> [1] NaN
 #> 
 # set reflectivity to NaN when one of the speed components is not a number:
 clean_mixture(100,u=-13,v=13,u_wind=NaN,v_wind=6, fast=8, slow=1, drop_missing=TRUE)["eta"]

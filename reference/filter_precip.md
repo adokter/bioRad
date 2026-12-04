@@ -75,8 +75,9 @@ The posthoc precipitation filter examines the total reflectivity factor
 parameter `dbz`. Whenever this altitude range is larger than parameter
 `range` (and `drop` is `FALSE`), the biology is removed by setting
 profile quantities `dens` and `eta` to zero and profile quantity `dbz`
-to `-Inf`. When parameter `drop` is `TRUE`, the profile is removed from
-the time series altogether.
+to `-Inf`, preserving missing values (`NA` and `NaN`) in each quantity.
+When parameter `drop` is `TRUE`, the profile is removed from the time
+series altogether.
 
 This posthoc precipitation filter is likely to remove biological
 scatterers that co-occur with precipitation, for example biological
@@ -104,9 +105,14 @@ than at S-band.
 
 ## See also
 
-- [eta_to_dbz](http://adriaandokter.com/bioRad/reference/eta_to_dbz.md)
-
-- [dbz_to_eta](http://adriaandokter.com/bioRad/reference/dbz_to_eta.md)
+Other profile manipulation functions:
+[`bind_into_vpts()`](http://adriaandokter.com/bioRad/reference/bind_into_vpts.md),
+[`c.vp()`](http://adriaandokter.com/bioRad/reference/c.vp.md),
+[`clean_mixture()`](http://adriaandokter.com/bioRad/reference/clean_mixture.md),
+[`filter_vpts()`](http://adriaandokter.com/bioRad/reference/filter_vpts.md),
+[`rcs<-()`](http://adriaandokter.com/bioRad/reference/rcs-set.md),
+[`regularize_vpts()`](http://adriaandokter.com/bioRad/reference/regularize_vpts.md),
+[`sd_vvp_threshold<-()`](http://adriaandokter.com/bioRad/reference/sd_vvp_threshold-set.md)
 
 ## Examples
 
@@ -119,7 +125,7 @@ plot(regularize_vpts(example_vpts), quantity='DBZH')
 # Apply posthoc filter to remove profiles during precipitation events:
 # (regularization is applied to visualize removed profiles)
 my_vpts <- regularize_vpts(filter_precip(example_vpts, drop=TRUE))
-#> projecting on 360 seconds interval grid...
+#> projecting on 300 seconds interval grid...
 # verify that rain events have been removed:
 plot(my_vpts, quantity='DBZH')
 

@@ -21,6 +21,16 @@ read_vpfiles(files)
 
 A single `vp` object or a list of `vp` objects.
 
+## See also
+
+Other profile read functions:
+[`download_vpfiles()`](http://adriaandokter.com/bioRad/reference/download_vpfiles.md),
+[`is.vpfile()`](http://adriaandokter.com/bioRad/reference/is.vpfile.md),
+[`list_vpts_aloft()`](http://adriaandokter.com/bioRad/reference/list_vpts_aloft.md),
+[`read_cajun()`](http://adriaandokter.com/bioRad/reference/read_cajun.md),
+[`read_vpts()`](http://adriaandokter.com/bioRad/reference/read_vpts.md),
+[`select_vpfiles()`](http://adriaandokter.com/bioRad/reference/select_vpfiles.md)
+
 ## Examples
 
 ``` r

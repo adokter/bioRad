@@ -72,7 +72,7 @@ composite_ppi(
   [`terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html)
   with a CRS. When specified this raster topology is used for the
   output, and nx, ny, res arguments are ignored. When
-  `height_reference = "ground"` the raster values should contain the
+  `height_reference = "terrain"` the raster values should contain the
   ground height digital elevation in meters.
 
 - method:
@@ -146,6 +146,12 @@ but no `crs` is set, `res` is in meter units and the origin of the
 composite `ppi` is set to the mean (lat, lon) location.
 
 This function is a prototype and under active development
+
+## See also
+
+Other ppi calculation functions:
+[`integrate_to_ppi()`](http://adriaandokter.com/bioRad/reference/integrate_to_ppi.md),
+[`project_as_ppi()`](http://adriaandokter.com/bioRad/reference/project_as_ppi.md)
 
 ## Examples
 

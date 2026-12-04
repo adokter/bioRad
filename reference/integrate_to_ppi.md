@@ -93,7 +93,7 @@ integrate_to_ppi(
   [`terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html)
   with a CRS. When specified this raster topology is used for the
   output, and nx, ny, res arguments are ignored. When
-  `height_reference = "ground"` the raster values should contain the
+  `height_reference = "terrain"` the raster values should contain the
   ground height digital elevation in meters.
 
 - lat:
@@ -143,8 +143,10 @@ integrate_to_ppi(
 
 - height_reference:
 
-  Character. Either `sea` (default) for range correction relative to sea
-  level, or `ground` for range correction relative to ground level.
+  Character. One of `sea` (default) for range correction relative to sea
+  level, `antenna` for range correction relative to the radar antenna,
+  or `terrain` for range correction relative to ground level. `"ground"`
+  is accepted as a deprecated synonym for `"terrain"`.
 
 ## Value
 
@@ -240,28 +242,11 @@ Scans at 90 degree beam elevation (e.g. birdbath scans) are ignored.
   Geoscience and Remote Sensing 47: 2741-2751.
   [doi:10.1109/TGRS.2009.2014463](https://doi.org/10.1109/TGRS.2009.2014463)
 
-&nbsp;
-
-- Kranstauber B, Bouten W, Leijnse H, Wijers B, Verlinden L,
-  Shamoun-Baranes J, Dokter AM (2020) High-Resolution Spatial
-  Distribution of Bird Movements Estimated from a Weather Radar Network.
-  Remote Sensing 12 (4), 635.
-  [doi:10.3390/rs12040635](https://doi.org/10.3390/rs12040635)
-
-- Buler JJ & Diehl RH (2009) Quantifying bird density during migratory
-  stopover using weather surveillance radar. IEEE Transactions on
-  Geoscience and Remote Sensing 47: 2741-2751.
-  [doi:10.1109/TGRS.2009.2014463](https://doi.org/10.1109/TGRS.2009.2014463)
-
 ## See also
 
-- [`summary.ppi()`](http://adriaandokter.com/bioRad/reference/summary.ppi.md)
-
-- [`beam_profile()`](http://adriaandokter.com/bioRad/reference/beam_profile.md)
-
-- [`beam_range()`](http://adriaandokter.com/bioRad/reference/beam_range.md)
-
-- [`integrate_profile()`](http://adriaandokter.com/bioRad/reference/integrate_profile.md)
+Other ppi calculation functions:
+[`composite_ppi()`](http://adriaandokter.com/bioRad/reference/composite_ppi.md),
+[`project_as_ppi()`](http://adriaandokter.com/bioRad/reference/project_as_ppi.md)
 
 ## Examples
 
@@ -337,9 +322,9 @@ names(data_dem) <- "HGHT"
 # add DEM data to the polar volume:
 pvol_ground <- add_param(pvol, data_dem, "HGHT")
 # compute a profile relative to ground:
-vp_ground   <- calculate_vp(pvol_ground, n_layer = 60, h_layer = 50, height_reference = "ground")
+vp_ground   <- calculate_vp(pvol_ground, n_layer = 60, h_layer = 50, height_reference = "terrain")
 # apply the range correction:
-ppi_ground  <- integrate_to_ppi(pvol_ground, vp_ground, height_reference = "ground",
+ppi_ground  <- integrate_to_ppi(pvol_ground, vp_ground, height_reference = "terrain",
                                 raster = data_dem)
 }
 }

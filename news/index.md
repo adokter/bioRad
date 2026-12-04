@@ -1,6 +1,81 @@
 # Changelog
 
-## bioRad 0.11.0.9000 (development version)
+## bioRad 0.13.0
+
+### New features
+
+- [`integrate_profile()`](http://adriaandokter.com/bioRad/reference/integrate_profile.md)
+  now includes quantities added by
+  [`clean_mixture()`](http://adriaandokter.com/bioRad/reference/clean_mixture.md)
+  ([\#783](https://github.com/adokter/bioRad/issues/783),#785).
+
+- [`map()`](http://adriaandokter.com/bioRad/reference/map.md) now
+  defaults to OpenStreetMap, which needs no API key. CARTO basemaps
+  require `CARTO_API_KEY` with current mapping dependencies
+  ([\#798](https://github.com/adokter/bioRad/issues/798)).
+
+- [`apply_mistnet()`](http://adriaandokter.com/bioRad/reference/apply_mistnet.md)
+  now accepts `pvol` objects in addition to pvolfiles
+  ([\#788](https://github.com/adokter/bioRad/issues/788)).
+
+- Improve axis labels for
+  [`map()`](http://adriaandokter.com/bioRad/reference/map.md) and
+  provide option not to plot the radar
+  ([\#773](https://github.com/adokter/bioRad/issues/773)).
+
+- [`integrate_profile()`](http://adriaandokter.com/bioRad/reference/integrate_profile.md)
+  now calculates height-integrated quantities added by
+  [`clean_mixture()`](http://adriaandokter.com/bioRad/reference/clean_mixture.md)
+  ([\#784](https://github.com/adokter/bioRad/issues/784))
+
+- Print references when they are included in the `vpts` or `pvol`
+  object. To retrieve use
+  [`get_bibliography()`](http://adriaandokter.com/bioRad/reference/get_bibliography.md)
+  ([\#794](https://github.com/adokter/bioRad/issues/794)).
+
+### Changes
+
+- Option for argument `height_reference` changed from `ground` to
+  `terrain` for profiles calculated relative to the terrain height in
+  [`integrate_to_ppi()`](http://adriaandokter.com/bioRad/reference/integrate_to_ppi.md)
+  and
+  [`calculate_vp()`](http://adriaandokter.com/bioRad/reference/calculate_vp.md)
+  ([\#795](https://github.com/adokter/bioRad/issues/795)).
+
+- bioRad is now compatible with VPTS CSV 1.1 format
+  ([\#769](https://github.com/adokter/bioRad/issues/769)).
+
+- [`clean_mixture()`](http://adriaandokter.com/bioRad/reference/clean_mixture.md)
+  argument `drop_missing` is now `TRUE` by default
+  ([\#787](https://github.com/adokter/bioRad/issues/787)).
+
+### Bugfixes
+
+- Bugfix
+  [`integrate_profile()`](http://adriaandokter.com/bioRad/reference/integrate_profile.md)
+  for height-integrated speed quantities (`u`,`v`,`ff`) in vpts objects
+  ([\#782](https://github.com/adokter/bioRad/issues/782)).
+
+- Bugfix
+  [`calculate_param()`](http://adriaandokter.com/bioRad/reference/calculate_param.md)
+  when using `ifelse`
+  ([\#770](https://github.com/adokter/bioRad/issues/770)).
+
+- Improve axis labels for
+  [`map()`](http://adriaandokter.com/bioRad/reference/map.md) and
+  provide option not to plot the radar
+  ([\#773](https://github.com/adokter/bioRad/issues/773)).
+
+- Silence ‘callGeneric’ warning when reading NEXRAD pvolfile
+  ([\#800](https://github.com/adokter/bioRad/issues/800)).
+
+- [`filter_precip()`](http://adriaandokter.com/bioRad/reference/filter_precip.md)
+  now preserves missing values (NA) in `dens`, `eta`, and `dbz`
+  ([\#758](https://github.com/adokter/bioRad/issues/758)).
+
+## bioRad 0.12.0
+
+CRAN release: 2026-06-13
 
 ### New features
 
@@ -418,9 +493,7 @@ same, but several functions will run considerable faster.
   then be used to bulk download data using any number of external tools
   ([\#553](https://github.com/adokter/bioRad/issues/553)).
 
-- New function
-  [`read_stdout()`](http://adriaandokter.com/bioRad/reference/read_stdout.md)
-  replaces previous functionality of
+- New function `read_stdout()` replaces previous functionality of
   [`read_vpts()`](http://adriaandokter.com/bioRad/reference/read_vpts.md)
   to read vol2bird stdout format. It also has a new `sep` argument
   ([\#536](https://github.com/adokter/bioRad/issues/536)) to support
@@ -530,9 +603,9 @@ bugfixes. All issues included in this release can be found
   [\#487](https://github.com/adokter/bioRad/issues/487))
 
 - New functions
-  [`Math.pvol()`](http://adriaandokter.com/bioRad/reference/Ops.md),
-  [`Math.scan()`](http://adriaandokter.com/bioRad/reference/Ops.md),
-  [`Ops.pvol()`](http://adriaandokter.com/bioRad/reference/Ops.md),[`Ops.scan()`](http://adriaandokter.com/bioRad/reference/Ops.md),[`Ops.param()`](http://adriaandokter.com/bioRad/reference/Ops.md):
+  [`Math.pvol()`](http://adriaandokter.com/bioRad/reference/operators.md),
+  [`Math.scan()`](http://adriaandokter.com/bioRad/reference/operators.md),
+  [`Ops.pvol()`](http://adriaandokter.com/bioRad/reference/operators.md),[`Ops.scan()`](http://adriaandokter.com/bioRad/reference/operators.md),[`Ops.param()`](http://adriaandokter.com/bioRad/reference/operators.md):
   standard mathematical operations for `param`, `scan` and `pvol`
   objects.
 

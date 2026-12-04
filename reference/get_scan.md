@@ -37,9 +37,12 @@ the lower elevation angle scan is returned.
 
 ## See also
 
-- [`summary.scan()`](http://adriaandokter.com/bioRad/reference/summary.scan.md)
-
-- [`get_elevation_angles()`](http://adriaandokter.com/bioRad/reference/get_elevation_angles.md)
+Other scan functions:
+[`example_scan`](http://adriaandokter.com/bioRad/reference/example_scan.md),
+[`get_elevation_angles()`](http://adriaandokter.com/bioRad/reference/get_elevation_angles.md),
+[`plot.scan()`](http://adriaandokter.com/bioRad/reference/plot.scan.md),
+[`summary.scan()`](http://adriaandokter.com/bioRad/reference/summary.scan.md),
+[`tidyverse`](http://adriaandokter.com/bioRad/reference/tidyverse.md)
 
 ## Examples
 

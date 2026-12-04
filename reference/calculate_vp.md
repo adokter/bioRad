@@ -53,8 +53,8 @@ calculate_vp(
   format, which is the implementation of the OPERA data information
   model in the [HDF5](https://www.hdfgroup.org/solutions/hdf5/)
   format, 2) a format supported by the [RSL
-  library](https://trmm-fc.gsfc.nasa.gov/trmm_gv/software/rsl/) or 3)
-  Vaisala IRIS (IRIS RAW) format.
+  library](https://github.com/adokter/rsl/) or 3) Vaisala IRIS (IRIS
+  RAW) format.
 
 - vpfile:
 
@@ -142,8 +142,9 @@ calculate_vp(
 
 - height_reference:
 
-  Character. One of `sea`, `antenna` or `ground` for specifying the
+  Character. One of `sea`, `antenna` or `terrain` for specifying the
   reference height for the profile altitude bins. Default `sea` level.
+  `"ground"` is accepted as a deprecated synonym for `"terrain"`.
 
 - ground_height_param:
 
@@ -327,16 +328,6 @@ please also cite Haase et al. (2004).
   in Ecology and Evolution 10 (11), pp. 1908-22.
   [doi:10.1111/2041-210X.13280](https://doi.org/10.1111/2041-210X.13280)
 
-## See also
-
-- [`summary.pvol()`](http://adriaandokter.com/bioRad/reference/summary.pvol.md)
-
-- [`summary.vp()`](http://adriaandokter.com/bioRad/reference/summary.vp.md)
-
-- [`integrate_to_ppi()`](http://adriaandokter.com/bioRad/reference/integrate_to_ppi.md)
-
-- [`add_param()`](http://adriaandokter.com/bioRad/reference/add_param.md)
-
 ## Examples
 
 ``` r
@@ -381,7 +372,7 @@ names(data_dem) <- "HGHT"
 example_pvol <- add_param(example_pvol, data_dem, "HGHT")
 
 # calculate a profile relative to ground level:
-vp_ground <- calculate_vp(example_pvol, height_reference="ground", ground_height_param="HGHT")
+vp_ground <- calculate_vp(example_pvol, height_reference="terrain", ground_height_param="HGHT")
 
 }
 # }
