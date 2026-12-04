@@ -38,22 +38,18 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="biorad-development-version">bioRad (development version)<a class="anchor" aria-label="anchor" href="#biorad-development-version"></a></h2>
-</div>
-    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.13.0" id="biorad-0130">bioRad 0.13.0<a class="anchor" aria-label="anchor" href="#biorad-0130"></a></h2>
 <div class="section level3">
 <h3 id="new-features-0-13-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-13-0"></a></h3>
-<ul><li><p><code><a href="../reference/integrate_profile.html">integrate_profile()</a></code> now includes quantities added by <code><a href="../reference/clean_mixture.html">clean_mixture()</a></code> (<a href="https://github.com/adokter/bioRad/issues/783" class="external-link">#783</a>,#785).</p></li>
-<li><p><code><a href="../reference/map.html">map()</a></code> now defaults to OpenStreetMap, which needs no API key. CARTO basemaps require <code>CARTO_API_KEY</code> with current mapping dependencies (<a href="https://github.com/adokter/bioRad/issues/798" class="external-link">#798</a>).</p></li>
+<ul><li><p><code><a href="../reference/integrate_profile.html">integrate_profile()</a></code> now calculates height-integrated quantities added by <code><a href="../reference/clean_mixture.html">clean_mixture()</a></code> (<a href="https://github.com/adokter/bioRad/issues/783" class="external-link">#783</a>,#785).</p></li>
 <li><p><code><a href="../reference/apply_mistnet.html">apply_mistnet()</a></code> now accepts <code>pvol</code> objects in addition to pvolfiles (<a href="https://github.com/adokter/bioRad/issues/788" class="external-link">#788</a>).</p></li>
 <li><p>Improve axis labels for <code><a href="../reference/map.html">map()</a></code> and provide option not to plot the radar (<a href="https://github.com/adokter/bioRad/issues/773" class="external-link">#773</a>).</p></li>
-<li><p><code><a href="../reference/integrate_profile.html">integrate_profile()</a></code> now calculates height-integrated quantities added by <code><a href="../reference/clean_mixture.html">clean_mixture()</a></code> (<a href="https://github.com/adokter/bioRad/issues/784" class="external-link">#784</a>)</p></li>
 <li><p>Print references when they are included in the <code>vpts</code> or <code>pvol</code> object. To retrieve use <code><a href="../reference/get_bibliography.html">get_bibliography()</a></code> (<a href="https://github.com/adokter/bioRad/issues/794" class="external-link">#794</a>).</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="changes-0-13-0">Changes<a class="anchor" aria-label="anchor" href="#changes-0-13-0"></a></h3>
 <ul><li><p>Option for argument <code>height_reference</code> changed from <code>ground</code> to <code>terrain</code> for profiles calculated relative to the terrain height in <code><a href="../reference/integrate_to_ppi.html">integrate_to_ppi()</a></code> and <code><a href="../reference/calculate_vp.html">calculate_vp()</a></code> (<a href="https://github.com/adokter/bioRad/issues/795" class="external-link">#795</a>).</p></li>
+<li><p><code><a href="../reference/map.html">map()</a></code> now defaults to OpenStreetMap, which needs no API key. CARTO basemaps require <code>CARTO_API_KEY</code> with current mapping dependencies (<a href="https://github.com/adokter/bioRad/issues/798" class="external-link">#798</a>).</p></li>
 <li><p>bioRad is now compatible with VPTS CSV 1.1 format (<a href="https://github.com/adokter/bioRad/issues/769" class="external-link">#769</a>).</p></li>
 <li><p><code><a href="../reference/clean_mixture.html">clean_mixture()</a></code> argument <code>drop_missing</code> is now <code>TRUE</code> by default (<a href="https://github.com/adokter/bioRad/issues/787" class="external-link">#787</a>).</p></li>
 </ul></div>

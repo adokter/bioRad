@@ -1,20 +1,13 @@
 # Changelog
 
-## bioRad (development version)
-
 ## bioRad 0.13.0
 
 ### New features
 
 - [`integrate_profile()`](http://adriaandokter.com/bioRad/dev/reference/integrate_profile.md)
-  now includes quantities added by
+  now calculates height-integrated quantities added by
   [`clean_mixture()`](http://adriaandokter.com/bioRad/dev/reference/clean_mixture.md)
   ([\#783](https://github.com/adokter/bioRad/issues/783),#785).
-
-- [`map()`](http://adriaandokter.com/bioRad/dev/reference/map.md) now
-  defaults to OpenStreetMap, which needs no API key. CARTO basemaps
-  require `CARTO_API_KEY` with current mapping dependencies
-  ([\#798](https://github.com/adokter/bioRad/issues/798)).
 
 - [`apply_mistnet()`](http://adriaandokter.com/bioRad/dev/reference/apply_mistnet.md)
   now accepts `pvol` objects in addition to pvolfiles
@@ -24,11 +17,6 @@
   [`map()`](http://adriaandokter.com/bioRad/dev/reference/map.md) and
   provide option not to plot the radar
   ([\#773](https://github.com/adokter/bioRad/issues/773)).
-
-- [`integrate_profile()`](http://adriaandokter.com/bioRad/dev/reference/integrate_profile.md)
-  now calculates height-integrated quantities added by
-  [`clean_mixture()`](http://adriaandokter.com/bioRad/dev/reference/clean_mixture.md)
-  ([\#784](https://github.com/adokter/bioRad/issues/784))
 
 - Print references when they are included in the `vpts` or `pvol`
   object. To retrieve use
@@ -43,6 +31,11 @@
   and
   [`calculate_vp()`](http://adriaandokter.com/bioRad/dev/reference/calculate_vp.md)
   ([\#795](https://github.com/adokter/bioRad/issues/795)).
+
+- [`map()`](http://adriaandokter.com/bioRad/dev/reference/map.md) now
+  defaults to OpenStreetMap, which needs no API key. CARTO basemaps
+  require `CARTO_API_KEY` with current mapping dependencies
+  ([\#798](https://github.com/adokter/bioRad/issues/798)).
 
 - bioRad is now compatible with VPTS CSV 1.1 format
   ([\#769](https://github.com/adokter/bioRad/issues/769)).
