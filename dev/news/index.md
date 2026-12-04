@@ -1,21 +1,20 @@
 # Changelog
 
-## bioRad 0.12.0.9000
+## bioRad (development version)
+
+## bioRad 0.13.0
 
 ### New features
 
 - [`integrate_profile()`](http://adriaandokter.com/bioRad/dev/reference/integrate_profile.md)
   now includes quantities added by
   [`clean_mixture()`](http://adriaandokter.com/bioRad/dev/reference/clean_mixture.md)
-  ([\#785](https://github.com/adokter/bioRad/issues/785)).
-
-- [`filter_precip()`](http://adriaandokter.com/bioRad/dev/reference/filter_precip.md)
-  now preserves missing values in `dens`, `eta`, and `dbz`
-  ([\#758](https://github.com/adokter/bioRad/issues/758)).
+  ([\#783](https://github.com/adokter/bioRad/issues/783),#785).
 
 - [`map()`](http://adriaandokter.com/bioRad/dev/reference/map.md) now
   defaults to OpenStreetMap, which needs no API key. CARTO basemaps
-  require `CARTO_API_KEY` with current mapping dependencies.
+  require `CARTO_API_KEY` with current mapping dependencies
+  ([\#798](https://github.com/adokter/bioRad/issues/798)).
 
 - [`apply_mistnet()`](http://adriaandokter.com/bioRad/dev/reference/apply_mistnet.md)
   now accepts `pvol` objects in addition to pvolfiles
@@ -26,21 +25,33 @@
   provide option not to plot the radar
   ([\#773](https://github.com/adokter/bioRad/issues/773)).
 
-- [`clean_mixture()`](http://adriaandokter.com/bioRad/dev/reference/clean_mixture.md)
-  argument `drop_missing` is now `TRUE` by default
-  ([\#787](https://github.com/adokter/bioRad/issues/787)).
+- [`integrate_profile()`](http://adriaandokter.com/bioRad/dev/reference/integrate_profile.md)
+  now calculates height-integrated quantities added by
+  [`clean_mixture()`](http://adriaandokter.com/bioRad/dev/reference/clean_mixture.md)
+  ([\#784](https://github.com/adokter/bioRad/issues/784))
 
 - Print references when they are included in the `vpts` or `pvol`
   object. To retrieve use
   [`get_bibliography()`](http://adriaandokter.com/bioRad/dev/reference/get_bibliography.md)
   ([\#794](https://github.com/adokter/bioRad/issues/794)).
 
-### Bugfixes
+### Changes
 
-- Bugfix
-  [`calculate_param()`](http://adriaandokter.com/bioRad/dev/reference/calculate_param.md)
-  when using `ifelse`
-  ([\#770](https://github.com/adokter/bioRad/issues/770)).
+- Option for argument `height_reference` changed from `ground` to
+  `terrain` for profiles calculated relative to the terrain height in
+  [`integrate_to_ppi()`](http://adriaandokter.com/bioRad/dev/reference/integrate_to_ppi.md)
+  and
+  [`calculate_vp()`](http://adriaandokter.com/bioRad/dev/reference/calculate_vp.md)
+  ([\#795](https://github.com/adokter/bioRad/issues/795)).
+
+- bioRad is now compatible with VPTS CSV 1.1 format
+  ([\#769](https://github.com/adokter/bioRad/issues/769)).
+
+- [`clean_mixture()`](http://adriaandokter.com/bioRad/dev/reference/clean_mixture.md)
+  argument `drop_missing` is now `TRUE` by default
+  ([\#787](https://github.com/adokter/bioRad/issues/787)).
+
+### Bugfixes
 
 - Bugfix
   [`integrate_profile()`](http://adriaandokter.com/bioRad/dev/reference/integrate_profile.md)
@@ -57,13 +68,12 @@
   provide option not to plot the radar
   ([\#773](https://github.com/adokter/bioRad/issues/773)).
 
-- Bugfix
-  [`integrate_profile()`](http://adriaandokter.com/bioRad/dev/reference/integrate_profile.md)
-  for height-integrated speed quantities (`u`,`v`,`ff`) in vpts objects
-  ([\#782](https://github.com/adokter/bioRad/issues/782)).
-
 - Silence ‘callGeneric’ warning when reading NEXRAD pvolfile
   ([\#800](https://github.com/adokter/bioRad/issues/800)).
+
+- [`filter_precip()`](http://adriaandokter.com/bioRad/dev/reference/filter_precip.md)
+  now preserves missing values (NA) in `dens`, `eta`, and `dbz`
+  ([\#758](https://github.com/adokter/bioRad/issues/758)).
 
 ## bioRad 0.12.0
 

@@ -30,7 +30,7 @@ To get started, see:
 
 Useful links:
 
-- <https://github.com/adokter/bioRad/>
+- <https://github.com/adokter/bioRad>
 
 - <https://adriaandokter.com/bioRad/>
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">bioRad</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.12.0.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.13.0.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,25 +38,32 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.12.0.9000" id="biorad-01209000">bioRad 0.12.0.9000<a class="anchor" aria-label="anchor" href="#biorad-01209000"></a></h2>
+<h2 class="pkg-version" data-toc-text="development version" id="biorad-development-version">bioRad (development version)<a class="anchor" aria-label="anchor" href="#biorad-development-version"></a></h2>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.13.0" id="biorad-0130">bioRad 0.13.0<a class="anchor" aria-label="anchor" href="#biorad-0130"></a></h2>
 <div class="section level3">
-<h3 id="new-features-0-12-0-9000">New features<a class="anchor" aria-label="anchor" href="#new-features-0-12-0-9000"></a></h3>
-<ul><li><p><code><a href="../reference/integrate_profile.html">integrate_profile()</a></code> now includes quantities added by <code><a href="../reference/clean_mixture.html">clean_mixture()</a></code> (<a href="https://github.com/adokter/bioRad/issues/785" class="external-link">#785</a>).</p></li>
-<li><p><code><a href="../reference/filter_precip.html">filter_precip()</a></code> now preserves missing values in <code>dens</code>, <code>eta</code>, and <code>dbz</code> (<a href="https://github.com/adokter/bioRad/issues/758" class="external-link">#758</a>).</p></li>
-<li><p><code><a href="../reference/map.html">map()</a></code> now defaults to OpenStreetMap, which needs no API key. CARTO basemaps require <code>CARTO_API_KEY</code> with current mapping dependencies.</p></li>
+<h3 id="new-features-0-13-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-13-0"></a></h3>
+<ul><li><p><code><a href="../reference/integrate_profile.html">integrate_profile()</a></code> now includes quantities added by <code><a href="../reference/clean_mixture.html">clean_mixture()</a></code> (<a href="https://github.com/adokter/bioRad/issues/783" class="external-link">#783</a>,#785).</p></li>
+<li><p><code><a href="../reference/map.html">map()</a></code> now defaults to OpenStreetMap, which needs no API key. CARTO basemaps require <code>CARTO_API_KEY</code> with current mapping dependencies (<a href="https://github.com/adokter/bioRad/issues/798" class="external-link">#798</a>).</p></li>
 <li><p><code><a href="../reference/apply_mistnet.html">apply_mistnet()</a></code> now accepts <code>pvol</code> objects in addition to pvolfiles (<a href="https://github.com/adokter/bioRad/issues/788" class="external-link">#788</a>).</p></li>
 <li><p>Improve axis labels for <code><a href="../reference/map.html">map()</a></code> and provide option not to plot the radar (<a href="https://github.com/adokter/bioRad/issues/773" class="external-link">#773</a>).</p></li>
-<li><p><code><a href="../reference/clean_mixture.html">clean_mixture()</a></code> argument <code>drop_missing</code> is now <code>TRUE</code> by default (<a href="https://github.com/adokter/bioRad/issues/787" class="external-link">#787</a>).</p></li>
+<li><p><code><a href="../reference/integrate_profile.html">integrate_profile()</a></code> now calculates height-integrated quantities added by <code><a href="../reference/clean_mixture.html">clean_mixture()</a></code> (<a href="https://github.com/adokter/bioRad/issues/784" class="external-link">#784</a>)</p></li>
 <li><p>Print references when they are included in the <code>vpts</code> or <code>pvol</code> object. To retrieve use <code><a href="../reference/get_bibliography.html">get_bibliography()</a></code> (<a href="https://github.com/adokter/bioRad/issues/794" class="external-link">#794</a>).</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="bugfixes-0-12-0-9000">Bugfixes<a class="anchor" aria-label="anchor" href="#bugfixes-0-12-0-9000"></a></h3>
-<ul><li><p>Bugfix <code><a href="../reference/calculate_param.html">calculate_param()</a></code> when using <code>ifelse</code> (<a href="https://github.com/adokter/bioRad/issues/770" class="external-link">#770</a>).</p></li>
-<li><p>Bugfix <code><a href="../reference/integrate_profile.html">integrate_profile()</a></code> for height-integrated speed quantities (<code>u</code>,<code>v</code>,<code>ff</code>) in vpts objects (<a href="https://github.com/adokter/bioRad/issues/782" class="external-link">#782</a>).</p></li>
+<h3 id="changes-0-13-0">Changes<a class="anchor" aria-label="anchor" href="#changes-0-13-0"></a></h3>
+<ul><li><p>Option for argument <code>height_reference</code> changed from <code>ground</code> to <code>terrain</code> for profiles calculated relative to the terrain height in <code><a href="../reference/integrate_to_ppi.html">integrate_to_ppi()</a></code> and <code><a href="../reference/calculate_vp.html">calculate_vp()</a></code> (<a href="https://github.com/adokter/bioRad/issues/795" class="external-link">#795</a>).</p></li>
+<li><p>bioRad is now compatible with VPTS CSV 1.1 format (<a href="https://github.com/adokter/bioRad/issues/769" class="external-link">#769</a>).</p></li>
+<li><p><code><a href="../reference/clean_mixture.html">clean_mixture()</a></code> argument <code>drop_missing</code> is now <code>TRUE</code> by default (<a href="https://github.com/adokter/bioRad/issues/787" class="external-link">#787</a>).</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="bugfixes-0-13-0">Bugfixes<a class="anchor" aria-label="anchor" href="#bugfixes-0-13-0"></a></h3>
+<ul><li><p>Bugfix <code><a href="../reference/integrate_profile.html">integrate_profile()</a></code> for height-integrated speed quantities (<code>u</code>,<code>v</code>,<code>ff</code>) in vpts objects (<a href="https://github.com/adokter/bioRad/issues/782" class="external-link">#782</a>).</p></li>
 <li><p>Bugfix <code><a href="../reference/calculate_param.html">calculate_param()</a></code> when using <code>ifelse</code> (<a href="https://github.com/adokter/bioRad/issues/770" class="external-link">#770</a>).</p></li>
 <li><p>Improve axis labels for <code><a href="../reference/map.html">map()</a></code> and provide option not to plot the radar (<a href="https://github.com/adokter/bioRad/issues/773" class="external-link">#773</a>).</p></li>
-<li><p>Bugfix <code><a href="../reference/integrate_profile.html">integrate_profile()</a></code> for height-integrated speed quantities (<code>u</code>,<code>v</code>,<code>ff</code>) in vpts objects (<a href="https://github.com/adokter/bioRad/issues/782" class="external-link">#782</a>).</p></li>
 <li><p>Silence ‘callGeneric’ warning when reading NEXRAD pvolfile (<a href="https://github.com/adokter/bioRad/issues/800" class="external-link">#800</a>).</p></li>
+<li><p><code><a href="../reference/filter_precip.html">filter_precip()</a></code> now preserves missing values (NA) in <code>dens</code>, <code>eta</code>, and <code>dbz</code> (<a href="https://github.com/adokter/bioRad/issues/758" class="external-link">#758</a>).</p></li>
 </ul></div>
 </div>
     <div class="section level2">

@@ -126,10 +126,6 @@ example_scan
 #> elevation angle:  0.5 deg
 #>            dims:  480 bins x 360 rays
 
-# plot the scan:
-plot(example_scan)
-
-
 # make PPIs for all scan parameters in the scan:
 ppi <- project_as_ppi(example_scan)
 
@@ -141,6 +137,7 @@ ppi
 #>         dims:  200 x 201 pixels
 #> 
 
+# \donttest{
 # plot the ppi:
 plot(ppi)
 
@@ -162,4 +159,6 @@ ppi
 
 # plot the ppi:
 plot(ppi)
+
+# }
 ```

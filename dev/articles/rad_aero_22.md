@@ -581,9 +581,8 @@ The names of the radars in the networks can be found here:
 - Europe: [OPERA
   database](http://eumetnet.eu/wp-content/themes/aeron-child/observations-programme/current-activities/opera/database/OPERA_Database/index.md)
 
-Useful sites for inspecting pre-made movies of the US composite are
-<https://birdcast.info/migration-tools/live-migration-maps/> and
-<https://www.pauljhurtado.com/US_Composite_Radar/>.
+A useful site for inspecting pre-made movies of the US composite are
+<https://birdcast.info/migration-tools/live-migration-maps/>
 
 ### Processing multiple polar volumes
 
