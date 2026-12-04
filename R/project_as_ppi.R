@@ -21,15 +21,13 @@
 #' data(example_scan)
 #' example_scan
 #'
-#' # plot the scan:
-#' plot(example_scan)
-#'
 #' # make PPIs for all scan parameters in the scan:
 #' ppi <- project_as_ppi(example_scan)
 #'
 #' # print summary info for the ppi:
 #' ppi
 #'
+#' \donttest{
 #' # plot the ppi:
 #' plot(ppi)
 #'
@@ -45,6 +43,7 @@
 #'
 #' # plot the ppi:
 #' plot(ppi)
+#' }
 project_as_ppi <- function(x, grid_size = 500, range_max = 50000,
                            project = TRUE, ylim = NULL, xlim = NULL, raster = NA, k = 4 / 3, re = 6378, rp = 6357) {
   UseMethod("project_as_ppi", x)

@@ -89,8 +89,8 @@ Then load the package with:
 
 ``` r
 library(bioRad)
-#> Welcome to bioRad version 0.12.0
-#> using vol2birdR version 1.3.0 (MistNet installed)
+#> Welcome to bioRad version 0.13.0
+#> using vol2birdR version 1.3.2.9000 (MistNet installed)
 ```
 
 ### (optional) Enable MistNet
@@ -113,8 +113,8 @@ for more details.
 bioRad can read weather radar data (= polar volumes) in the
 [`ODIM`](http://eumetnet.eu/wp-content/uploads/2017/01/OPERA_hdf_description_2014.pdf)
 format and formats supported by the [RSL
-library](https://trmm-fc.gsfc.nasa.gov/trmm_gv/software/rsl/), such as
-NEXRAD data. NEXRAD data (US) are [available as open
+library](https://github.com/adokter/rsl/), such as NEXRAD data. NEXRAD
+data (US) are [available as open
 data](https://www.ncei.noaa.gov/nexradinv/) and on
 [AWS](https://registry.opendata.aws/noaa-nexrad/).
 

@@ -1,35 +1,37 @@
-# bioRad 0.12.0.9000
+# bioRad 0.13.0
 
 ## New features
-* `integrate_profile()` now includes quantities added by `clean_mixture()` (#785).
-
-* `filter_precip()` now preserves missing values in `dens`, `eta`, and `dbz` (#758).
+* `integrate_profile()` now includes quantities added by `clean_mixture()` (#783,#785).
 
 * `map()` now defaults to OpenStreetMap, which needs no API key. CARTO basemaps
-  require `CARTO_API_KEY` with current mapping dependencies.
+  require `CARTO_API_KEY` with current mapping dependencies (#798).
 
 * `apply_mistnet()` now accepts `pvol` objects in addition to pvolfiles (#788).
 
 * Improve axis labels for `map()` and provide option not to plot the radar (#773).
 
-* `clean_mixture()` argument `drop_missing` is now `TRUE` by default (#787).
+* `integrate_profile()` now calculates height-integrated quantities added by `clean_mixture()` (#784)
 
 * Print references when they are included in the `vpts` or `pvol` object. To retrieve use `get_bibliography()` (#794).
 
+## Changes
+* Option for argument `height_reference` changed from `ground` to `terrain` for profiles calculated relative to the
+terrain height in `integrate_to_ppi()` and `calculate_vp()` (#795).
+
+* bioRad is now compatible with VPTS CSV 1.1 format (#769).
+
+* `clean_mixture()` argument `drop_missing` is now `TRUE` by default (#787).
+
 ## Bugfixes
-
-* Bugfix `calculate_param()` when using `ifelse` (#770).
-
 * Bugfix `integrate_profile()` for height-integrated speed quantities (`u`,`v`,`ff`) in vpts objects (#782).
 
 * Bugfix `calculate_param()` when using `ifelse` (#770).
 
 * Improve axis labels for `map()` and provide option not to plot the radar (#773).
 
-* Bugfix `integrate_profile()` for height-integrated speed quantities (`u`,`v`,`ff`) in vpts objects (#782).
-
 * Silence 'callGeneric' warning when reading NEXRAD pvolfile (#800).
 
+* `filter_precip()` now preserves missing values (NA) in `dens`, `eta`, and `dbz` (#758).
 
 # bioRad 0.12.0 
 

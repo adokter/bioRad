@@ -25,7 +25,7 @@ an introduction to bioRad's main functionalities.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/adokter/bioRad/}
+  \item \url{https://github.com/adokter/bioRad}
   \item \url{https://adriaandokter.com/bioRad/}
   \item Report bugs at \url{https://github.com/adokter/bioRad/issues}
 }
