@@ -227,6 +227,10 @@ when the data does not require it.
 
 \subsection{height reference}{
 
+For a \code{pvol} object, the radar height comes from \code{file$attributes$where$height}.
+If missing, \code{calculate_vp()} warns and uses \code{file$geo$height}, or assumes 0 m
+above sea level if both are missing.
+
 Profiles are calculated by default for height bins defined relative to mean sea level.
 Alternatively, height bins may be defined relative to the radar antenna height by setting
 \code{height_reference} to \code{antenna}. This places the bottom of the lowest altitude bin at the

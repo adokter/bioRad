@@ -1,4 +1,7 @@
-:# bioRad (development version)
+# bioRad (development version)
+
+* `calculate_vp()` now warns when a polar volume lacks a radar height attribute
+  and uses `geo$height` if available (#749).
 
 # bioRad 0.13.0
 
