@@ -230,6 +230,23 @@ test_that("calculate_vp() produces same vp from disk and from memory", {
 
 })
 
+test_that("calculate_vp() uses geo height only when the radar height attribute is missing", {
+  skip_if_no_vol2birdR()
+  pvol <- read_pvolfile(pvolfile)
+
+  pvol$attributes$where$height <- 0
+  expect_no_warning(vp <- calculate_vp(pvol))
+  expect_equal(vp$attributes$where$height, 0)
+
+  pvol$attributes$where$height <- NULL
+  expect_warning(vp <- calculate_vp(pvol), "geo$height", fixed = TRUE)
+  expect_equal(vp$attributes$where$height, pvol$geo$height)
+
+  pvol$geo$height <- NULL
+  expect_warning(vp <- calculate_vp(pvol), "assuming 0 m")
+  expect_equal(vp$attributes$where$height, 0)
+})
+
 test_that("calculate_vp() parses input arguments for vol2bird", {
   skip_if_no_vol2birdR()
   # Run with non-default options

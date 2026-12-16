@@ -154,6 +154,10 @@
 #'
 #' ## height reference
 #'
+#' For a `pvol` object, the radar height comes from `file$attributes$where$height`.
+#' If missing, `calculate_vp()` warns and uses `file$geo$height`, or assumes 0 m
+#' above sea level if both are missing.
+#'
 #' Profiles are calculated by default for height bins defined relative to mean sea level.
 #' Alternatively, height bins may be defined relative to the radar antenna height by setting
 #' `height_reference` to `antenna`. This places the bottom of the lowest altitude bin at the
@@ -258,6 +262,18 @@ calculate_vp <- function(file, vpfile = "", pvolfile_out = "",
                          mistnet_elevations = c(0.5, 1.5, 2.5, 3.5, 4.5),
                          local_mistnet) {
   if (inherits(file, "pvol")) {
+    valid_height <- function(x) assertthat::is.number(x) && is.finite(x)
+    if (!valid_height(file$attributes$where[["height"]])) {
+      height <- file$geo[["height"]]
+      if (valid_height(height)) {
+        warning("Missing `attributes$where$height`, using `geo$height` for radar height.")
+        file$attributes$where$height <- as.numeric(height)
+      } else {
+        warning("Missing radar height, assuming 0 m above sea level.")
+        file$attributes$where$height <- 0
+      }
+    }
+
     tmp_pvol_file <- tempfile(fileext = ".h5")
     write_pvolfile(file, file = tmp_pvol_file)
     withCallingHandlers(res <- calculate_vp(tmp_pvol_file,
